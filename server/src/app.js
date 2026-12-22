@@ -79,6 +79,7 @@ function createApp() {
       if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
         return next();
       }
+      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
       return res.sendFile(path.join(config.clientDistDir, 'index.html'));
     });
   } else {

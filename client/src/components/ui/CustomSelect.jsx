@@ -14,7 +14,7 @@ export default function CustomSelect({
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [coords, setCoords] = useState({ top: 0, left: 0, width: 180, openUp: false });
+  const [coords, setCoords] = useState({ top: 'auto', bottom: 'auto', left: 0, width: 180 });
   const [activeIdx, setActiveIdx] = useState(-1);
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
@@ -52,10 +52,10 @@ export default function CustomSelect({
     const spaceBelow = window.innerHeight - rect.bottom;
     const openUp = spaceBelow < menuEstHeight + 12 && rect.top > menuEstHeight;
     setCoords({
-      top: openUp ? rect.top - 4 : rect.bottom + 4,
+      top: openUp ? 'auto' : Math.max(8, rect.bottom + 4),
+      bottom: openUp ? Math.max(8, window.innerHeight - rect.top + 4) : 'auto',
       left: Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(rect.width, 180) - 8)),
-      width: Math.max(rect.width, 150),
-      openUp
+      width: Math.max(rect.width, 150)
     });
   };
 
@@ -151,9 +151,9 @@ export default function CustomSelect({
             style={{
               position: 'fixed',
               top: coords.top,
+              bottom: coords.bottom,
               left: coords.left,
-              width: coords.width,
-              transform: coords.openUp ? 'translateY(-100%)' : 'none'
+              width: coords.width
             }}
             className="z-[120] bg-[#140D24] border border-[#F7A600]/55 shadow-[0_18px_40px_rgba(0,0,0,0.75)] msa-pop-in overflow-hidden"
           >
