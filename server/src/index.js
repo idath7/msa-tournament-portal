@@ -1,11 +1,25 @@
 'use strict';
 
 const http = require('http');
+const os = require('os');
 const { config, loadVersionMeta } = require('./config');
 const { pool } = require('./db/pool');
 const { runMigrations } = require('./db/migrate');
 const { startBackupScheduler } = require('./services/backupService');
 const { createApp } = require('./app');
+
+function getLanUrls(port) {
+  const urls = [];
+  const nets = os.networkInterfaces();
+  for (const [iface, addrs] of Object.entries(nets)) {
+    for (const info of addrs || []) {
+      if (info.family === 'IPv4' && !info.internal && !info.address.startsWith('169.254.')) {
+        urls.push({ iface, url: `http://${info.address}:${port}` });
+      }
+    }
+  }
+  return urls;
+}
 
 async function start() {
   const mig = await runMigrations();
@@ -16,12 +30,21 @@ async function start() {
   startBackupScheduler();
 
   server.listen(config.port, config.host, () => {
+    const lanUrls = getLanUrls(config.port);
     console.log('================================================================');
     console.log(` ${meta.appName} v${meta.version} (${meta.codename})`);
-    console.log(` Server listening on : http://${config.host}:${config.port}`);
-    console.log(` Public Base URL     : ${config.publicBaseUrl}`);
-    console.log(` PostgreSQL          : ${mig.pgInfo.server_version} (DB: ${mig.pgInfo.database_name})`);
-    console.log(` Migrations applied  : ${mig.totalApplied} (${mig.newlyApplied.length} baru)`);
+    console.log('----------------------------------------------------------------');
+    console.log(` Akses Lokal (PC ini) : http://localhost:${config.port}`);
+    console.log(` Panel Admin          : http://localhost:${config.port}/admin`);
+    if (lanUrls.length > 0) {
+      console.log(' Akses Jaringan LAN   :');
+      for (const item of lanUrls) {
+        console.log(`   • ${item.url}  (${item.iface})`);
+      }
+    }
+    console.log(` Public Base URL      : ${config.publicBaseUrl}`);
+    console.log(` PostgreSQL           : ${mig.pgInfo.server_version} (DB: ${mig.pgInfo.database_name})`);
+    console.log(` Migrations applied   : ${mig.totalApplied} (${mig.newlyApplied.length} baru)`);
     console.log('================================================================');
   });
 
