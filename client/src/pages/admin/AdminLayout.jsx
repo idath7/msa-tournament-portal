@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Trophy, HardDrive, Users, GitBranch, LogOut, ExternalLink, RotateCw } from 'lucide-react';
 import { apiFetch } from '../../api/client';
+import { useDialog } from '../../components/ui/DialogProvider';
 
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
+  const dialog = useDialog();
   const [user, setUser] = useState(null);
   const [version, setVersion] = useState('1.0.2');
   const [checking, setChecking] = useState(true);
@@ -28,19 +30,21 @@ export default function AdminLayout() {
   };
 
   const handleRestartServer = async () => {
-    if (
-      !window.confirm(
-        'Restart server MSA Tournament Portal sekarang?\nHalaman akan tersambung ulang otomatis dalam ~2–4 detik tanpa perlu menutup terminal.'
-      )
-    ) {
-      return;
-    }
+    const ok = await dialog.confirm({
+      title: 'Restart Server Portal',
+      message:
+        'Restart server MSA Tournament Portal sekarang?\nHalaman akan tersambung ulang otomatis dalam ~2–4 detik tanpa perlu menutup jendela terminal.',
+      confirmLabel: 'Restart Sekarang',
+      tone: 'gold'
+    });
+    if (!ok) return;
+
     setRestartingMsg('Mengirim perintah restart server...');
     try {
       await apiFetch('/api/admin/system/restart', { method: 'POST' });
     } catch (err) {
       setRestartingMsg('');
-      window.alert(`Gagal restart server: ${err.message}`);
+      await dialog.alert({ title: 'Gagal Restart Server', message: err.message, tone: 'danger' });
       return;
     }
 
@@ -61,7 +65,11 @@ export default function AdminLayout() {
       }
       if (Date.now() - startedAt > 25000) {
         setRestartingMsg('');
-        window.alert('Server belum merespons setelah 25 detik. Periksa jendela terminal atau PM2.');
+        await dialog.alert({
+          title: 'Timeout Koneksi',
+          message: 'Server belum merespons setelah 25 detik. Periksa jendela terminal atau PM2.',
+          tone: 'danger'
+        });
         return;
       }
       setTimeout(poll, 1000);

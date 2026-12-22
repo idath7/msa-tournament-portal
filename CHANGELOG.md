@@ -2,6 +2,11 @@
 
 Semua perubahan penting pada proyek ini dicatat pada dokumen ini dan disinkronkan dengan `version.json`.
 
+## [1.0.3] - 2026-12-23 — *Custom Dialogs & Dropdowns*
+### Diubah
+- **Bebas Popup Bawaan Browser**: Seluruh `window.confirm`, `window.alert`, dan `window.prompt` (termasuk pemilihan pemenang Walkover) diganti dengan modal custom `DialogProvider` bergaya MSA Broadcast.
+- **Bebas Dropdown Bawaan OS**: Seluruh `<select>` diganti dengan komponen `CustomSelect` berbasis Portal (auto-flip posisi, navigasi keyboard, highlight aktif emas/magenta, dan pencarian otomatis untuk daftar panjang).
+
 ## [1.0.2] - 2026-12-23 — *Graceful Restart*
 ### Ditambahkan
 - **Restart Server 1-Klik (`POST /api/admin/system/restart`)**: Tombol Restart Server di sidebar Admin (khusus Superadmin) dengan *graceful shutdown*, auto-reconnect halaman, dan dukungan penuh pada `START-PORTAL.bat` (loop exit code 42 di jendela terminal yang sama), PM2, Docker, maupun `node` mandiri.

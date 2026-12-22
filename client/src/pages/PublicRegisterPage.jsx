@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Upload, Plus, Trash2, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { apiFetch, uploadImage } from '../api/client';
+import CustomSelect from '../components/ui/CustomSelect';
 
 const MLBB_ROLES = ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam', 'Sub', 'Coach'];
 
@@ -288,17 +289,13 @@ export default function PublicRegisterPage() {
                       </div>
                       <div>
                         <div className="text-[10px] font-bold uppercase text-white/50 mb-1">Role</div>
-                        <select
+                        <CustomSelect
+                          size="sm"
                           value={p.role}
-                          onChange={(e) => updatePlayer(idx, 'role', e.target.value)}
-                          className="w-full px-2 py-1.5 text-xs msa-input"
-                        >
-                          {MLBB_ROLES.map((r) => (
-                            <option key={r} value={r}>
-                              {r}
-                            </option>
-                          ))}
-                        </select>
+                          onChange={(v) => updatePlayer(idx, 'role', v)}
+                          className="w-full"
+                          options={MLBB_ROLES}
+                        />
                       </div>
                       <div className="flex items-center justify-end gap-2 pt-3 sm:pt-4">
                         <label className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] uppercase msa-btn-ghost cursor-pointer">

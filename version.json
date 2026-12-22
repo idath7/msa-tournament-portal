@@ -1,11 +1,20 @@
 {
   "appName": "MSA Tournament Portal",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "codename": "Semarak Broadcast UI",
   "releaseDate": "2026-12-23",
   "minPostgresVersion": "10.0",
   "testedPostgresVersions": ["10", "12", "14", "15", "16", "17", "18", "19"],
   "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-23",
+      "title": "Custom Modal/Dialog & Custom Dropdown (Bebas UI Bawaan Browser)",
+      "highlights": [
+        "Mengganti seluruh popup bawaan browser (window.confirm, window.alert, window.prompt) dengan DialogProvider bergaya MSA Broadcast (termasuk modal pilih pemenang Walkover Blue Side vs Red Side).",
+        "Mengganti seluruh 15 dropdown <select> bawaan OS dengan komponen CustomSelect berbasis React Portal (auto-flip anti-terpotong, navigasi keyboard, dan kotak pencarian otomatis)."
+      ]
+    },
     {
       "version": "1.0.2",
       "date": "2026-12-23",

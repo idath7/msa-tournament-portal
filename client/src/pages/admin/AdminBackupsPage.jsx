@@ -13,9 +13,12 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { apiFetch, formatBytes } from '../../api/client';
+import { useDialog } from '../../components/ui/DialogProvider';
+import CustomSelect from '../../components/ui/CustomSelect';
 
 export default function AdminBackupsPage() {
   const { user } = useOutletContext();
+  const dialog = useDialog();
   const [searchParams] = useSearchParams();
   const [logs, setLogs] = useState([]);
   const [oauthRedirectUri, setOauthRedirectUri] = useState('');
@@ -146,13 +149,13 @@ export default function AdminBackupsPage() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (
-      !window.confirm(
-        `PERINGATAN: Restore dari "${file.name}" akan mengganti seluruh data database & file upload saat ini. Lanjutkan?`
-      )
-    ) {
-      return;
-    }
+    const ok = await dialog.confirm({
+      title: 'Restore Backup Database',
+      message: `PERINGATAN: Restore dari "${file.name}" akan mengganti seluruh data database & file upload saat ini.\nPastikan Anda sudah membuat backup terbaru sebelum melanjutkan.`,
+      confirmLabel: 'Ya, Restore Sekarang',
+      tone: 'danger'
+    });
+    if (!ok) return;
     setBusy(true);
     setError('');
     setMessage('');
@@ -170,7 +173,13 @@ export default function AdminBackupsPage() {
   };
 
   const handleDeleteLocal = async (filename) => {
-    if (!window.confirm(`Hapus file backup lokal ${filename}?`)) return;
+    const ok = await dialog.confirm({
+      title: 'Hapus File Backup Lokal',
+      message: `Hapus file arsip "${filename}" dari penyimpanan lokal server?`,
+      confirmLabel: 'Hapus File',
+      tone: 'danger'
+    });
+    if (!ok) return;
     await apiFetch(`/api/admin/backups/${encodeURIComponent(filename)}`, { method: 'DELETE' });
     loadData();
   };
@@ -279,17 +288,19 @@ export default function AdminBackupsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] uppercase text-white/55 mb-1">Metode Auth</label>
-                  <select
+                  <CustomSelect
+                    size="sm"
                     value={settings.gdrive.mode}
-                    onChange={(e) =>
-                      setSettings({ ...settings, gdrive: { ...settings.gdrive, mode: e.target.value } })
+                    onChange={(v) =>
+                      setSettings({ ...settings, gdrive: { ...settings.gdrive, mode: v } })
                     }
-                    className="w-full px-3 py-2 text-xs msa-input"
-                  >
-                    <option value="none">Nonaktif (Lokal saja)</option>
-                    <option value="oauth2">OAuth2 (Akun Google Pribadi)</option>
-                    <option value="service_account">Service Account (Shared Drive)</option>
-                  </select>
+                    className="w-full"
+                    options={[
+                      { value: 'none', label: 'Nonaktif (Lokal saja)' },
+                      { value: 'oauth2', label: 'OAuth2 (Akun Google Pribadi)' },
+                      { value: 'service_account', label: 'Service Account (Shared Drive)' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="block text-[11px] uppercase text-white/55 mb-1">Folder ID Drive</label>

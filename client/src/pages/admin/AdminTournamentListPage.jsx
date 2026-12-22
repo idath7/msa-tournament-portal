@@ -2,8 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Trophy, Users, Swords, ExternalLink, Trash2, Settings } from 'lucide-react';
 import { apiFetch } from '../../api/client';
+import { useDialog } from '../../components/ui/DialogProvider';
+import CustomSelect from '../../components/ui/CustomSelect';
 
 export default function AdminTournamentListPage() {
+  const dialog = useDialog();
   const [tournaments, setTournaments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -62,7 +65,13 @@ export default function AdminTournamentListPage() {
   };
 
   const handleDelete = async (t) => {
-    if (!window.confirm(`Hapus turnamen "${t.name}" beserta seluruh tim dan bagannya?`)) return;
+    const ok = await dialog.confirm({
+      title: 'Hapus Turnamen',
+      message: `Hapus turnamen "${t.name}" beserta seluruh tim, roster, dan bagannya secara permanen?`,
+      confirmLabel: 'Hapus Permanen',
+      tone: 'danger'
+    });
+    if (!ok) return;
     await apiFetch(`/api/admin/tournaments/${t.id}`, { method: 'DELETE' });
     loadList();
   };
@@ -227,58 +236,62 @@ export default function AdminTournamentListPage() {
                   <label className="block text-[11px] font-bold uppercase text-white/65 mb-1">
                     Format Bagan
                   </label>
-                  <select
+                  <CustomSelect
                     value={form.format}
-                    onChange={(e) => setForm({ ...form, format: e.target.value })}
-                    className="w-full px-3 py-2 text-sm msa-input"
-                  >
-                    <option value="single_elim">Single Elimination</option>
-                    <option value="double_elim">Double Elimination</option>
-                    <option value="group_playoff">Fase Grup + Playoff</option>
-                  </select>
+                    onChange={(v) => setForm({ ...form, format: v })}
+                    className="w-full"
+                    options={[
+                      { value: 'single_elim', label: 'Single Elimination' },
+                      { value: 'double_elim', label: 'Double Elimination' },
+                      { value: 'group_playoff', label: 'Fase Grup + Playoff' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-white/65 mb-1">
                     Layout Bagan
                   </label>
-                  <select
+                  <CustomSelect
                     value={form.bracket_layout}
-                    onChange={(e) => setForm({ ...form, bracket_layout: e.target.value })}
-                    className="w-full px-3 py-2 text-sm msa-input"
-                  >
-                    <option value="split">Split Kanan–Kiri (Final di Tengah)</option>
-                    <option value="standard">Standar (Kiri → Kanan)</option>
-                  </select>
+                    onChange={(v) => setForm({ ...form, bracket_layout: v })}
+                    className="w-full"
+                    options={[
+                      { value: 'split', label: 'Split Kanan–Kiri (Final di Tengah)' },
+                      { value: 'standard', label: 'Standar (Kiri → Kanan)' }
+                    ]}
+                  />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-white/65 mb-1">
                     Best-Of Default
                   </label>
-                  <select
+                  <CustomSelect
                     value={form.default_best_of}
-                    onChange={(e) => setForm({ ...form, default_best_of: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-sm msa-input"
-                  >
-                    <option value={1}>BO1</option>
-                    <option value={3}>BO3</option>
-                    <option value={5}>BO5</option>
-                    <option value={7}>BO7</option>
-                  </select>
+                    onChange={(v) => setForm({ ...form, default_best_of: Number(v) })}
+                    className="w-full"
+                    options={[
+                      { value: 1, label: 'BO1' },
+                      { value: 3, label: 'BO3' },
+                      { value: 5, label: 'BO5' },
+                      { value: 7, label: 'BO7' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold uppercase text-white/65 mb-1">
                     Status Awal
                   </label>
-                  <select
+                  <CustomSelect
                     value={form.status}
-                    onChange={(e) => setForm({ ...form, status: e.target.value })}
-                    className="w-full px-3 py-2 text-sm msa-input"
-                  >
-                    <option value="ongoing">Berlangsung (Publik)</option>
-                    <option value="registration">Pendaftaran (Publik)</option>
-                    <option value="draft">Draft (Tersembunyi)</option>
-                  </select>
+                    onChange={(v) => setForm({ ...form, status: v })}
+                    className="w-full"
+                    options={[
+                      { value: 'ongoing', label: 'Berlangsung (Publik)' },
+                      { value: 'registration', label: 'Pendaftaran (Publik)' },
+                      { value: 'draft', label: 'Draft (Tersembunyi)' }
+                    ]}
+                  />
                 </div>
               </div>
 

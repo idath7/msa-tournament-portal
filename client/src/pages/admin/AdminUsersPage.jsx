@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { UserPlus, Trash2 } from 'lucide-react';
 import { apiFetch } from '../../api/client';
+import { useDialog } from '../../components/ui/DialogProvider';
+import CustomSelect from '../../components/ui/CustomSelect';
 
 export default function AdminUsersPage() {
+  const dialog = useDialog();
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'operator' });
   const [error, setError] = useState('');
@@ -30,7 +33,13 @@ export default function AdminUsersPage() {
   };
 
   const handleDelete = async (u) => {
-    if (!window.confirm(`Hapus akun ${u.email}?`)) return;
+    const ok = await dialog.confirm({
+      title: 'Hapus Akun Panitia',
+      message: `Hapus akun "${u.name}" (${u.email})? Pengguna tidak akan bisa login lagi.`,
+      confirmLabel: 'Hapus Akun',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       await apiFetch(`/api/admin/users/${u.id}`, { method: 'DELETE' });
       loadUsers();
@@ -92,14 +101,16 @@ export default function AdminUsersPage() {
         </div>
         <div>
           <label className="block text-[10px] uppercase text-white/55 mb-1">Role</label>
-          <select
+          <CustomSelect
+            size="sm"
             value={form.role}
-            onChange={(e) => setForm({ ...form, role: e.target.value })}
-            className="w-full px-3 py-2 text-xs msa-input"
-          >
-            <option value="operator">Operator</option>
-            <option value="superadmin">Superadmin</option>
-          </select>
+            onChange={(v) => setForm({ ...form, role: v })}
+            className="w-full"
+            options={[
+              { value: 'operator', label: 'Operator' },
+              { value: 'superadmin', label: 'Superadmin' }
+            ]}
+          />
         </div>
         <button
           type="submit"

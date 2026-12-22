@@ -24,6 +24,8 @@ import {
   Tv
 } from 'lucide-react';
 import { apiFetch, formatSchedule, uploadImage } from '../../api/client';
+import { useDialog } from '../../components/ui/DialogProvider';
+import CustomSelect from '../../components/ui/CustomSelect';
 import BracketView from '../../components/BracketView';
 import StandingsTable from '../../components/StandingsTable';
 import PodiumBanner from '../../components/PodiumBanner';
@@ -235,17 +237,13 @@ function RosterEditorModal({ team, onClose, onSaved }) {
                 </div>
                 <div className="md:col-span-2">
                   <div className="text-[10px] uppercase text-white/50 mb-0.5">Role</div>
-                  <select
+                  <CustomSelect
+                    size="sm"
                     value={s.role}
-                    onChange={(e) => updateSlot(idx, 'role', e.target.value)}
-                    className="w-full px-2 py-1.5 text-xs msa-input"
-                  >
-                    {MLBB_ROLES.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(v) => updateSlot(idx, 'role', v)}
+                    className="w-full"
+                    options={MLBB_ROLES}
+                  />
                 </div>
                 <div className="md:col-span-3 flex items-center justify-end gap-1.5 flex-wrap">
                   <label className="text-[11px] flex items-center gap-1 text-white/75 mr-1 cursor-pointer">
@@ -309,6 +307,7 @@ function RosterEditorModal({ team, onClose, onSaved }) {
 
 export default function AdminTournamentDetailPage() {
   const { id } = useParams();
+  const dialog = useDialog();
   const [snapshot, setSnapshot] = useState(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState('overview');
@@ -512,11 +511,14 @@ export default function AdminTournamentDetailPage() {
   };
 
   const handleGenerateBracket = async () => {
-    if (
-      matches.length > 0 &&
-      !window.confirm('Generate ulang bagan akan mengganti seluruh pertandingan yang ada saat ini. Lanjutkan?')
-    ) {
-      return;
+    if (matches.length > 0) {
+      const ok = await dialog.confirm({
+        title: 'Generate Ulang Bagan',
+        message: 'Generate ulang bagan akan mengganti seluruh pertandingan & skor yang ada saat ini. Lanjutkan?',
+        confirmLabel: 'Ya, Generate Ulang',
+        tone: 'danger'
+      });
+      if (!ok) return;
     }
     try {
       const res = await apiFetch(`/api/admin/tournaments/${tournament.id}/bracket/generate`, {
@@ -727,42 +729,43 @@ export default function AdminTournamentDetailPage() {
               </div>
               <div>
                 <label className="block text-[11px] uppercase text-white/55 mb-1">Status Publikasi</label>
-                <select
+                <CustomSelect
                   value={settingsForm.status}
-                  onChange={(e) => setSettingsForm({ ...settingsForm, status: e.target.value })}
-                  className="w-full px-3 py-2 text-sm msa-input"
-                >
-                  <option value="draft">Draft (Tersembunyi)</option>
-                  <option value="registration">Pendaftaran Dibuka</option>
-                  <option value="ongoing">Sedang Berlangsung</option>
-                  <option value="completed">Selesai</option>
-                </select>
+                  onChange={(v) => setSettingsForm({ ...settingsForm, status: v })}
+                  className="w-full"
+                  options={[
+                    { value: 'draft', label: 'Draft (Tersembunyi)' },
+                    { value: 'registration', label: 'Pendaftaran Dibuka' },
+                    { value: 'ongoing', label: 'Sedang Berlangsung' },
+                    { value: 'completed', label: 'Selesai' }
+                  ]}
+                />
               </div>
               <div>
                 <label className="block text-[11px] uppercase text-white/55 mb-1">Layout Bagan Publik</label>
-                <select
+                <CustomSelect
                   value={settingsForm.bracket_layout}
-                  onChange={(e) => setSettingsForm({ ...settingsForm, bracket_layout: e.target.value })}
-                  className="w-full px-3 py-2 text-sm msa-input"
-                >
-                  <option value="split">Split Kanan–Kiri (Final & Juara 3/4 di Tengah)</option>
-                  <option value="standard">Standar (Kiri → Kanan)</option>
-                </select>
+                  onChange={(v) => setSettingsForm({ ...settingsForm, bracket_layout: v })}
+                  className="w-full"
+                  options={[
+                    { value: 'split', label: 'Split Kanan–Kiri (Final & Juara 3/4 di Tengah)' },
+                    { value: 'standard', label: 'Standar (Kiri → Kanan)' }
+                  ]}
+                />
               </div>
               <div>
                 <label className="block text-[11px] uppercase text-white/55 mb-1">Best-Of Default</label>
-                <select
+                <CustomSelect
                   value={settingsForm.default_best_of}
-                  onChange={(e) =>
-                    setSettingsForm({ ...settingsForm, default_best_of: Number(e.target.value) })
-                  }
-                  className="w-full px-3 py-2 text-sm msa-input"
-                >
-                  <option value={1}>BO1</option>
-                  <option value={3}>BO3</option>
-                  <option value={5}>BO5</option>
-                  <option value={7}>BO7</option>
-                </select>
+                  onChange={(v) => setSettingsForm({ ...settingsForm, default_best_of: Number(v) })}
+                  className="w-full"
+                  options={[
+                    { value: 1, label: 'BO1' },
+                    { value: 3, label: 'BO3' },
+                    { value: 5, label: 'BO5' },
+                    { value: 7, label: 'BO7' }
+                  ]}
+                />
               </div>
             </div>
 
@@ -892,7 +895,13 @@ export default function AdminTournamentDetailPage() {
               <button
                 type="button"
                 onClick={async () => {
-                  if (!window.confirm('Ganti OBS API Key? Key lama di aplikasi OBS perlu diperbarui.')) return;
+                  const ok = await dialog.confirm({
+                    title: 'Rotate OBS API Key',
+                    message: 'Buat ulang OBS API Key? Key lama yang tersimpan di aplikasi OBS perlu diperbarui.',
+                    confirmLabel: 'Ya, Ganti Key',
+                    tone: 'gold'
+                  });
+                  if (!ok) return;
                   await apiFetch(`/api/admin/tournaments/${tournament.id}/rotate-obs-key`, { method: 'POST' });
                   flash('OBS API Key baru berhasil dibuat.');
                   loadSnapshot();
@@ -1095,24 +1104,25 @@ export default function AdminTournamentDetailPage() {
 
                       <div className="flex flex-wrap items-center gap-1.5">
                         {tournament.format === 'group_playoff' && (
-                          <select
+                          <CustomSelect
+                            size="sm"
                             value={t.group_name || ''}
-                            onChange={async (e) => {
+                            onChange={async (v) => {
                               await apiFetch(`/api/admin/teams/${t.id}`, {
                                 method: 'PATCH',
-                                body: { group_name: e.target.value }
+                                body: { group_name: v }
                               });
                               loadSnapshot();
                             }}
-                            className="px-2 py-1.5 text-xs text-[#FFD447] msa-input"
-                          >
-                            <option value="">Auto Grup</option>
-                            {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((g) => (
-                              <option key={g} value={g}>
-                                Grup {g}
-                              </option>
-                            ))}
-                          </select>
+                            className="w-28"
+                            options={[
+                              { value: '', label: 'Auto Grup' },
+                              ...['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((g) => ({
+                                value: g,
+                                label: `Grup ${g}`
+                              }))
+                            ]}
+                          />
                         )}
                         {t.status !== 'verified' && (
                           <button
@@ -1148,7 +1158,13 @@ export default function AdminTournamentDetailPage() {
                         <button
                           type="button"
                           onClick={async () => {
-                            if (!window.confirm(`Hapus tim "${t.name}"?`)) return;
+                            const ok = await dialog.confirm({
+                              title: 'Hapus Tim',
+                              message: `Hapus tim "${t.name}" beserta seluruh daftar pemainnya?`,
+                              confirmLabel: 'Hapus Tim',
+                              tone: 'danger'
+                            });
+                            if (!ok) return;
                             await apiFetch(`/api/admin/teams/${t.id}`, { method: 'DELETE' });
                             loadSnapshot();
                           }}
@@ -1178,40 +1194,46 @@ export default function AdminTournamentDetailPage() {
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <label className="block text-white/55 mb-1 uppercase text-[10px]">Format Turnamen</label>
-                  <select
+                  <CustomSelect
+                    size="sm"
                     value={genOpts.format}
-                    onChange={(e) => setGenOpts({ ...genOpts, format: e.target.value })}
-                    className="w-full px-3 py-2 msa-input"
-                  >
-                    <option value="single_elim">Single Elimination</option>
-                    <option value="double_elim">Double Elimination</option>
-                    <option value="group_playoff">Fase Grup + Playoff</option>
-                  </select>
+                    onChange={(v) => setGenOpts({ ...genOpts, format: v })}
+                    className="w-full"
+                    options={[
+                      { value: 'single_elim', label: 'Single Elimination' },
+                      { value: 'double_elim', label: 'Double Elimination' },
+                      { value: 'group_playoff', label: 'Fase Grup + Playoff' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="block text-white/55 mb-1 uppercase text-[10px]">BO Reguler</label>
-                  <select
+                  <CustomSelect
+                    size="sm"
                     value={genOpts.bestOf}
-                    onChange={(e) => setGenOpts({ ...genOpts, bestOf: Number(e.target.value) })}
-                    className="w-full px-3 py-2 msa-input"
-                  >
-                    <option value={1}>BO1</option>
-                    <option value={3}>BO3</option>
-                    <option value={5}>BO5</option>
-                  </select>
+                    onChange={(v) => setGenOpts({ ...genOpts, bestOf: Number(v) })}
+                    className="w-full"
+                    options={[
+                      { value: 1, label: 'BO1' },
+                      { value: 3, label: 'BO3' },
+                      { value: 5, label: 'BO5' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="block text-white/55 mb-1 uppercase text-[10px]">BO Grand Final</label>
-                  <select
+                  <CustomSelect
+                    size="sm"
                     value={genOpts.finalBestOf}
-                    onChange={(e) => setGenOpts({ ...genOpts, finalBestOf: Number(e.target.value) })}
-                    className="w-full px-3 py-2 msa-input"
-                  >
-                    <option value={1}>BO1</option>
-                    <option value={3}>BO3</option>
-                    <option value={5}>BO5</option>
-                    <option value={7}>BO7</option>
-                  </select>
+                    onChange={(v) => setGenOpts({ ...genOpts, finalBestOf: Number(v) })}
+                    className="w-full"
+                    options={[
+                      { value: 1, label: 'BO1' },
+                      { value: 3, label: 'BO3' },
+                      { value: 5, label: 'BO5' },
+                      { value: 7, label: 'BO7' }
+                    ]}
+                  />
                 </div>
                 {genOpts.format === 'group_playoff' && (
                   <div>
@@ -1283,7 +1305,13 @@ export default function AdminTournamentDetailPage() {
                   <button
                     type="button"
                     onClick={async () => {
-                      if (!window.confirm('Reset dan hapus semua match di turnamen ini?')) return;
+                      const ok = await dialog.confirm({
+                        title: 'Reset Bagan Turnamen',
+                        message: 'Reset dan hapus seluruh pertandingan beserta skor di turnamen ini?',
+                        confirmLabel: 'Ya, Reset Bagan',
+                        tone: 'danger'
+                      });
+                      if (!ok) return;
                       await apiFetch(`/api/admin/tournaments/${tournament.id}/bracket`, { method: 'DELETE' });
                       flash('Bagan di-reset.');
                       loadSnapshot();
@@ -1306,14 +1334,16 @@ export default function AdminTournamentDetailPage() {
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <label className="block text-white/55 mb-1 uppercase text-[10px]">Format Playoff</label>
-                  <select
+                  <CustomSelect
+                    size="sm"
                     value={playoffOpts.playoffFormat}
-                    onChange={(e) => setPlayoffOpts({ ...playoffOpts, playoffFormat: e.target.value })}
-                    className="w-full px-3 py-2 msa-input"
-                  >
-                    <option value="single_elim">Single Elimination (+ Juara 3/4)</option>
-                    <option value="double_elim">Double Elimination</option>
-                  </select>
+                    onChange={(v) => setPlayoffOpts({ ...playoffOpts, playoffFormat: v })}
+                    className="w-full"
+                    options={[
+                      { value: 'single_elim', label: 'Single Elimination (+ Juara 3/4)' },
+                      { value: 'double_elim', label: 'Double Elimination' }
+                    ]}
+                  />
                 </div>
                 <div>
                   <label className="block text-white/55 mb-1 uppercase text-[10px]">Lolos per Grup</label>
@@ -1450,21 +1480,23 @@ export default function AdminTournamentDetailPage() {
                           className="w-16 px-2 py-1 text-xs msa-input"
                           title="Hari ke-"
                         />
-                        <select
+                        <CustomSelect
+                          size="sm"
                           value={d.best_of}
-                          onChange={(e) =>
+                          onChange={(v) =>
                             setMatchDrafts((p) => ({
                               ...p,
-                              [m.id]: { ...d, best_of: Number(e.target.value) }
+                              [m.id]: { ...d, best_of: Number(v) }
                             }))
                           }
-                          className="px-2 py-1 text-xs msa-input"
-                        >
-                          <option value={1}>BO1</option>
-                          <option value={3}>BO3</option>
-                          <option value={5}>BO5</option>
-                          <option value={7}>BO7</option>
-                        </select>
+                          className="w-20"
+                          options={[
+                            { value: 1, label: 'BO1' },
+                            { value: 3, label: 'BO3' },
+                            { value: 5, label: 'BO5' },
+                            { value: 7, label: 'BO7' }
+                          ]}
+                        />
                         <input
                           type="datetime-local"
                           value={d.scheduled_at}
@@ -1550,14 +1582,26 @@ export default function AdminTournamentDetailPage() {
                               </button>
                               <button
                                 type="button"
-                                onClick={() => {
-                                  const pick = window.prompt(
-                                    `Pilih pemenang Walkover (WO):\nKetik A untuk ${tA.name}\nKetik B untuk ${tB.name}`
-                                  );
-                                  if (!pick) return;
-                                  const up = pick.trim().toUpperCase();
-                                  if (up === 'A') handleMatchResult(m.id, 'walkover', m.team_a_id);
-                                  else if (up === 'B') handleMatchResult(m.id, 'walkover', m.team_b_id);
+                                onClick={async () => {
+                                  const winnerId = await dialog.choose({
+                                    title: `Walkover (WO) — ${m.match_code}`,
+                                    message: 'Pilih tim yang dinyatakan menang Walkover (WO):',
+                                    options: [
+                                      {
+                                        value: m.team_a_id,
+                                        label: tA.name,
+                                        sublabel: 'Blue Side (Tim Kiri)',
+                                        tone: 'blue'
+                                      },
+                                      {
+                                        value: m.team_b_id,
+                                        label: tB.name,
+                                        sublabel: 'Red Side (Tim Kanan)',
+                                        tone: 'magenta'
+                                      }
+                                    ]
+                                  });
+                                  if (winnerId) handleMatchResult(m.id, 'walkover', winnerId);
                                 }}
                                 className="px-2.5 py-1.5 text-xs uppercase msa-btn-ghost"
                               >
