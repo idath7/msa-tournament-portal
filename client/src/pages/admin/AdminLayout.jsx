@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Trophy, HardDrive, Users, GitBranch, LogOut, ExternalLink } from 'lucide-react';
+import { Trophy, HardDrive, Users, GitBranch, LogOut, ExternalLink, RotateCw } from 'lucide-react';
 import { apiFetch } from '../../api/client';
 
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [user, setUser] = useState(null);
-  const [version, setVersion] = useState('1.0.1');
+  const [version, setVersion] = useState('1.0.2');
   const [checking, setChecking] = useState(true);
+  const [restartingMsg, setRestartingMsg] = useState('');
 
   useEffect(() => {
     apiFetch('/api/auth/me')
@@ -24,6 +25,48 @@ export default function AdminLayout() {
   const handleLogout = async () => {
     await apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     navigate('/admin/login', { replace: true });
+  };
+
+  const handleRestartServer = async () => {
+    if (
+      !window.confirm(
+        'Restart server MSA Tournament Portal sekarang?\nHalaman akan tersambung ulang otomatis dalam ~2–4 detik tanpa perlu menutup terminal.'
+      )
+    ) {
+      return;
+    }
+    setRestartingMsg('Mengirim perintah restart server...');
+    try {
+      await apiFetch('/api/admin/system/restart', { method: 'POST' });
+    } catch (err) {
+      setRestartingMsg('');
+      window.alert(`Gagal restart server: ${err.message}`);
+      return;
+    }
+
+    setRestartingMsg('Server sedang memuat ulang... Menunggu koneksi kembali.');
+    const startedAt = Date.now();
+    await new Promise((r) => setTimeout(r, 1200));
+
+    const poll = async () => {
+      try {
+        const res = await fetch('/api/health', { cache: 'no-store' });
+        if (res.ok) {
+          setRestartingMsg('Server kembali online! Memuat ulang tampilan...');
+          setTimeout(() => window.location.reload(), 400);
+          return;
+        }
+      } catch {
+        // Server still restarting
+      }
+      if (Date.now() - startedAt > 25000) {
+        setRestartingMsg('');
+        window.alert('Server belum merespons setelah 25 detik. Periksa jendela terminal atau PM2.');
+        return;
+      }
+      setTimeout(poll, 1000);
+    };
+    poll();
   };
 
   if (checking) {
@@ -107,6 +150,18 @@ export default function AdminLayout() {
                 <LogOut className="w-3.5 h-3.5" /> Keluar
               </button>
             </div>
+            {user?.role === 'superadmin' && (
+              <button
+                type="button"
+                onClick={handleRestartServer}
+                disabled={Boolean(restartingMsg)}
+                className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-[11px] uppercase msa-btn-ghost text-[#FFD447] border-[#F7A600]/35"
+                title="Restart server tanpa buka tutup jendela terminal"
+              >
+                <RotateCw className={`w-3.5 h-3.5 ${restartingMsg ? 'animate-spin' : ''}`} />
+                Restart Server
+              </button>
+            )}
           </div>
         </aside>
 
@@ -114,6 +169,18 @@ export default function AdminLayout() {
           <Outlet context={{ user }} />
         </main>
       </div>
+
+      {restartingMsg && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="msa-panel-gold msa-cut p-6 max-w-sm w-full text-center space-y-3">
+            <RotateCw className="w-9 h-9 text-[#F7A600] animate-spin mx-auto" />
+            <div className="font-condensed text-2xl font-black uppercase text-white">
+              ME-RESTART SERVER
+            </div>
+            <p className="text-xs text-white/70">{restartingMsg}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

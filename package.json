@@ -1,6 +1,6 @@
 {
   "name": "msa-tournament-portal",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Portal Turnamen Esports & Manajemen Bagan Resmi berbasis PostgreSQL, Express, React/Vite, dan Integrasi OBS",
   "scripts": {

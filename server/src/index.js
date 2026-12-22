@@ -6,6 +6,7 @@ const { config, loadVersionMeta } = require('./config');
 const { pool } = require('./db/pool');
 const { runMigrations } = require('./db/migrate');
 const { startBackupScheduler } = require('./services/backupService');
+const { registerShutdownHandler, detectRuntimeMode } = require('./services/lifecycle');
 const { createApp } = require('./app');
 
 function getLanUrls(port) {
@@ -22,12 +23,33 @@ function getLanUrls(port) {
 }
 
 async function start() {
+  const startupDelay = Number(process.env.MSA_RESTART_DELAY_MS) || 0;
+  if (startupDelay > 0) {
+    await new Promise((r) => setTimeout(r, startupDelay));
+  }
+
   const mig = await runMigrations();
   const meta = loadVersionMeta();
   const app = createApp();
   const server = http.createServer(app);
 
   startBackupScheduler();
+
+  const closeGracefully = async () => {
+    await new Promise((resolve) => {
+      server.close(() => resolve());
+      if (typeof server.closeAllConnections === 'function') {
+        server.closeAllConnections();
+      }
+    });
+    try {
+      await pool.end();
+    } catch {
+      // ignore
+    }
+  };
+
+  registerShutdownHandler(closeGracefully);
 
   server.listen(config.port, config.host, () => {
     const lanUrls = getLanUrls(config.port);
@@ -45,19 +67,14 @@ async function start() {
     console.log(` Public Base URL      : ${config.publicBaseUrl}`);
     console.log(` PostgreSQL           : ${mig.pgInfo.server_version} (DB: ${mig.pgInfo.database_name})`);
     console.log(` Migrations applied   : ${mig.totalApplied} (${mig.newlyApplied.length} baru)`);
+    console.log(` Mode Restart         : ${detectRuntimeMode()} (PID ${process.pid})`);
     console.log('================================================================');
   });
 
-  const shutdown = (signal) => {
+  const shutdown = async (signal) => {
     console.log(`\n[Server] Menerima ${signal}, menutup server dengan aman...`);
-    server.close(async () => {
-      try {
-        await pool.end();
-      } catch {
-        // ignore
-      }
-      process.exit(0);
-    });
+    await closeGracefully();
+    process.exit(0);
   };
 
   process.on('SIGINT', () => shutdown('SIGINT'));

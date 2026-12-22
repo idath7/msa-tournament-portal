@@ -20,6 +20,7 @@ const adminBracketsRoutes = require('./routes/admin.brackets.routes');
 const adminMatchesRoutes = require('./routes/admin.matches.routes');
 const adminBackupsRoutes = require('./routes/admin.backups.routes');
 const adminUsersRoutes = require('./routes/admin.users.routes');
+const adminSystemRoutes = require('./routes/admin.system.routes');
 const obsRoutes = require('./routes/obs.routes');
 
 function createApp() {
@@ -68,6 +69,7 @@ function createApp() {
   app.use('/api/admin', adminMatchesRoutes);
   app.use('/api/admin', adminBackupsRoutes);
   app.use('/api/admin', adminUsersRoutes);
+  app.use('/api/admin', adminSystemRoutes);
   app.use('/api/obs', obsRoutes);
 
   // Serve built React/Vite SPA in single-port production mode

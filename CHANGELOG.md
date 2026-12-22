@@ -2,6 +2,10 @@
 
 Semua perubahan penting pada proyek ini dicatat pada dokumen ini dan disinkronkan dengan `version.json`.
 
+## [1.0.2] - 2026-12-23 — *Graceful Restart*
+### Ditambahkan
+- **Restart Server 1-Klik (`POST /api/admin/system/restart`)**: Tombol Restart Server di sidebar Admin (khusus Superadmin) dengan *graceful shutdown*, auto-reconnect halaman, dan dukungan penuh pada `START-PORTAL.bat` (loop exit code 42 di jendela terminal yang sama), PM2, Docker, maupun `node` mandiri.
+
 ## [1.0.1] - 2026-12-23 — *Semarak Broadcast UI*
 ### Diubah
 - **Identitas Visual Khas MSA**: Mengganti tampilan dark slate standar dengan palet resmi grafis siaran MLBB Semarak Aliyah (Obsidian Plum, Royal Magenta `#6C0E67` / `#E5137E`, Emas Juara `#F7A600`, pita Putih Siaran `#FFFFFF` teks hijau `#0F5A02`, serta tipografi `Big Shoulders Display`).

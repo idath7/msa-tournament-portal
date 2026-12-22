@@ -45,10 +45,20 @@ if not exist "client\dist\index.html" (
 
 echo.
 echo   Menjalankan server di port 4000...
-echo   JANGAN tutup jendela ini selama portal turnamen sedang aktif.
+echo   Tombol "Restart Server" di Panel Admin otomatis me-restart di jendela ini.
 echo   Tekan Ctrl+C untuk menghentikan server dengan aman.
 echo ================================================================
 
+set MSA_SUPERVISED=1
 start "" http://localhost:4000/admin
+
+:run_loop
 node server\src\index.js
+if %errorlevel%==42 (
+  echo.
+  echo [RESTART] Memuat ulang MSA Tournament Portal...
+  timeout /t 1 /nobreak >nul
+  goto run_loop
+)
+
 pause

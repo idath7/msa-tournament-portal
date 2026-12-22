@@ -1,11 +1,20 @@
 {
   "appName": "MSA Tournament Portal",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "codename": "Semarak Broadcast UI",
   "releaseDate": "2026-12-23",
   "minPostgresVersion": "10.0",
   "testedPostgresVersions": ["10", "12", "14", "15", "16", "17", "18", "19"],
   "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2026-12-23",
+      "title": "Fitur Restart Server 1-Klik dari Panel Admin",
+      "highlights": [
+        "Tombol Restart Server langsung di sidebar Admin (khusus Superadmin) dengan graceful shutdown, polling reconnect otomatis, dan catatan di audit_logs.",
+        "Mendukung 4 mode runtime secara otomatis: launcher START-PORTAL.bat (restart di jendela terminal yang sama tanpa buka tab baru), PM2, Docker, maupun proses node mandiri."
+      ]
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-23",
