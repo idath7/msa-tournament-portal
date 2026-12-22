@@ -1,0 +1,70 @@
+{
+  "appName": "MSA Tournament Portal",
+  "version": "1.0.0",
+  "codename": "Semarak Core",
+  "releaseDate": "2026-12-23",
+  "minPostgresVersion": "10.0",
+  "testedPostgresVersions": ["10", "12", "14", "15", "16", "17", "18", "19"],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "title": "Rilis Perdana — Portal Turnamen PostgreSQL & Integrasi OBS",
+      "highlights": [
+        "Engine bagan otomatis 3 format: Single Elimination (dengan opsi Perebutan Juara 3 & Peringkat 4), Double Elimination (Upper/Lower/Grand Final + opsi Bracket Reset), dan Fase Grup (Round-Robin + Klasemen) → Playoff.",
+        "Mode tampilan bagan Standar (Kiri ke Kanan) dan Split Kanan–Kiri (Simetris dengan Final & Juara 3/4 di tengah) lengkap dengan papan Podium Juara 1–4.",
+        "Dukungan multi-tim per sekolah (Tim A, Tim B, dst.) dengan fitur Duplikat Sekolah dan proteksi anti-same-school di babak awal / pemisahan grup.",
+        "Manajemen tim & daftar pemain resmi (IGN, Nama Asli, MLBB ID/Server, Role, 5 slot Starter inti + Cadangan/Coach, dan Foto Pemain terkompresi).",
+        "Form pendaftaran mandiri peserta opsional (/t/:slug/register) dengan saklar Buka/Tutup per turnamen dan alur verifikasi panitia.",
+        "Halaman publik shareable (/t/:slug) realtime via SSE (stabil di Cloudflare Tunnel) + modal detail match 5v5 roster.",
+        "Skema & migrasi PostgreSQL portabel lintas versi (PG 10–19+, tanpa ketergantungan ekstensi pgcrypto).",
+        "Sistem Backup lokal (.zip portabel: database + media upload + SHA-256), auto-backup terjadwal, restore aman, dan integrasi upload ke Google Drive (OAuth2 & Service Account).",
+        "API Integrasi App 2 OBS (/api/obs/...) untuk sinkronisasi 2 arah tim, roster 5v5, jadwal, dan push skor final otomatis."
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "rm-1",
+      "phase": "v1.0",
+      "status": "done",
+      "title": "Portal Turnamen Inti & 3 Format Bagan",
+      "description": "Single Elimination (+ Juara 3/4), Double Elimination, Fase Grup + Playoff, Split Left-Right Bracket, dan proteksi multi-tim per sekolah."
+    },
+    {
+      "id": "rm-2",
+      "phase": "v1.0",
+      "status": "done",
+      "title": "Integrasi 2 Arah dengan App 2 (OBS Control)",
+      "description": "Tarik daftar tim, logo, roster 5v5 + foto pemain, dan jadwal dari Portal ke OBS, serta kirim balik hasil pertandingan dari OBS ke bagan publik."
+    },
+    {
+      "id": "rm-3",
+      "phase": "v1.0",
+      "status": "done",
+      "title": "Sistem Backup Portabel & Google Drive",
+      "description": "Backup lokal zip (DB + upload), jadwal otomatis, restore tervalidasi, dan unggah langsung ke Google Drive via OAuth2 atau Service Account."
+    },
+    {
+      "id": "rm-4",
+      "phase": "v1.1",
+      "status": "planned",
+      "title": "Export Bagan ke PNG/PDF & Sertifikat Juara 1–4",
+      "description": "Unduh gambar bagan resolusi tinggi untuk publikasi media sosial sekolah dan generator e-sertifikat otomatis pemenang."
+    },
+    {
+      "id": "rm-5",
+      "phase": "v1.2",
+      "status": "planned",
+      "title": "Check-in Peserta QR & Draft Pick History",
+      "description": "Absensi ulang tim di venue via QR code dan pencatatan statistik hero/MVP per game untuk leaderboard top player turnamen."
+    },
+    {
+      "id": "rm-6",
+      "phase": "v1.3",
+      "status": "planned",
+      "title": "Notifikasi Jadwal Otomatis (Webhook / WhatsApp Gateway)",
+      "description": "Pengingat jadwal otomatis ke kapten/pembina saat pertandingan tim mereka masuk antrean berikutnya."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    container_name: msa-tournament-portal
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      HOST: 0.0.0.0
+      STORAGE_DIR: /app/storage
+    ports:
+      - "${PORT:-4000}:4000"
+    volumes:
+      - ./storage:/app/storage
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Opsional: jalankan hanya jika ingin PostgreSQL di dalam Docker (docker compose --profile local-db up -d)
+  postgres:
+    image: postgres:16-alpine
+    container_name: msa-tournament-postgres
+    profiles: ["local-db"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: msa_tournament_portal
+      POSTGRES_USER: msa_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChangeMeStrong123!}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

@@ -1,0 +1,21 @@
+{
+  "name": "msa-tournament-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal Turnamen Esports & Manajemen Bagan Resmi berbasis PostgreSQL, Express, React/Vite, dan Integrasi OBS",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "db:migrate": "node server/src/db/migrate.js",
+    "db:status": "node server/src/db/migrate.js --status",
+    "backup:now": "node server/src/scripts/runBackupCli.js",
+    "test": "node --test server/tests/bracketEngine.test.js server/tests/standings.test.js",
+    "test:integration": "node server/tests/integration.test.js"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
