@@ -1,11 +1,22 @@
 {
   "appName": "MSA Tournament Portal",
-  "version": "1.0.0",
-  "codename": "Semarak Core",
+  "version": "1.0.1",
+  "codename": "Semarak Broadcast UI",
   "releaseDate": "2026-12-23",
   "minPostgresVersion": "10.0",
   "testedPostgresVersions": ["10", "12", "14", "15", "16", "17", "18", "19"],
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-23",
+      "title": "Identitas Visual Khas MLBB Semarak Aliyah (MSA Broadcast UI)",
+      "highlights": [
+        "Perombakan total palet & tipografi agar menyatu dengan grafis siaran MSA: Obsidian Plum, Royal Magenta (#6C0E67 & #E5137E), Champion Gold (#F7A600), pita kontras Putih Siaran, dan font Big Shoulders Display.",
+        "Geometri khas esports broadcast: sudut potong diagonal (chamfered cuts), strip diagonal emas di puncak halaman, blok panggung Putih + Magenta, dan garis pemisah Blue vs Magenta.",
+        "Kartu pemain 5v5 pada Direktori Tim dan Modal Match kini menggunakan latar gradasi kuning–emas vertikal khas poster roster MSA sehingga 100% selaras dengan overlay /overlay/roster OBS.",
+        "Bagan Split Kanan–Kiri kini membedakan Blue Wing (Kiri) vs Magenta Wing (Kanan) dengan elbow bracket connector menuju Championship Stage Emas di tengah."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-23",

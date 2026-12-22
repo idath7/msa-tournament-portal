@@ -127,20 +127,21 @@ function RosterEditorModal({ team, onClose, onSaved }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-4"
+        className="w-full max-w-5xl max-h-[92vh] overflow-y-auto msa-panel-gold msa-cut"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div className="msa-stripe-bar" />
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#6C0E67] border-b-2 border-[#F7A600]">
           <div>
-            <h2 className="font-condensed text-2xl font-extrabold text-white">
+            <h2 className="font-condensed text-3xl font-black uppercase text-white leading-none">
               ROSTER RESMI 5v5 — {team.name}
             </h2>
-            <p className="text-xs text-slate-400">
-              Slot 1–5 otomatis menjadi 5 Pemain Inti di halaman publik dan Overlay 5v5 Roster VS OBS.
+            <p className="text-xs text-white/80 mt-0.5">
+              Slot 1–5 otomatis tampil di Portal Publik & Overlay 5v5 Roster VS OBS.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase msa-btn-gold cursor-pointer">
               <Upload className="w-3.5 h-3.5" /> Upload 5 Foto Sekaligus
               <input type="file" accept="image/*" multiple onChange={handleBulkPhotos} className="hidden" />
             </label>
@@ -162,146 +163,144 @@ function RosterEditorModal({ team, onClose, onSaved }) {
                   }
                 ])
               }
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-ghost"
             >
-              <Plus className="w-3.5 h-3.5" /> Tambah Cadangan/Coach
+              <Plus className="w-3.5 h-3.5" /> Cadangan/Coach
             </button>
           </div>
         </div>
 
-        {error && (
-          <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 px-3 py-2 text-xs text-rose-200">
-            {error}
-          </div>
-        )}
+        <div className="p-5 space-y-4">
+          {error && (
+            <div className="border border-[#E5137E] bg-[#E5137E]/15 px-3 py-2 text-xs text-pink-200">
+              {error}
+            </div>
+          )}
 
-        <div className="space-y-2.5">
-          {slots.map((s, idx) => (
-            <div
-              key={idx}
-              className={`rounded-xl border p-3 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center ${
-                idx < 5
-                  ? 'border-amber-500/25 bg-slate-950/75'
-                  : 'border-slate-800 bg-slate-950/40'
-              }`}
-            >
-              <div className="md:col-span-1 flex items-center gap-2">
-                <div className="w-11 h-14 rounded-lg bg-slate-800 overflow-hidden shrink-0 flex items-center justify-center">
-                  {s.photo_url ? (
-                    <img src={s.photo_url} alt="" className="w-full h-full object-cover object-top" />
-                  ) : (
-                    <Users className="w-4 h-4 text-slate-500" />
+          <div className="space-y-2.5">
+            {slots.map((s, idx) => (
+              <div
+                key={idx}
+                className={`border p-3 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center ${
+                  idx < 5
+                    ? 'border-[#F7A600]/35 bg-[#0B0714]/85'
+                    : 'border-white/10 bg-[#0B0714]/45'
+                }`}
+              >
+                <div className="md:col-span-1 flex items-center">
+                  <div className="w-11 h-14 msa-player-gold-bg border border-[#F7A600]/60 overflow-hidden shrink-0 flex items-end justify-center">
+                    {s.photo_url ? (
+                      <img src={s.photo_url} alt="" className="w-full h-full object-cover object-top" />
+                    ) : (
+                      <Users className="w-4 h-4 text-[#120B20]/45 mb-2" />
+                    )}
+                  </div>
+                </div>
+                <div className="md:col-span-2">
+                  <div className="text-[10px] font-bold uppercase text-[#FFD447] mb-0.5">
+                    {idx < 5 ? `Inti #${idx + 1}` : `Cadangan #${idx - 4}`} (IGN)
+                  </div>
+                  <input
+                    value={s.in_game_name}
+                    onChange={(e) => updateSlot(idx, 'in_game_name', e.target.value)}
+                    placeholder="Nickname MLBB"
+                    className="w-full px-2.5 py-1.5 text-xs msa-input"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <div className="text-[10px] uppercase text-white/50 mb-0.5">Nama Asli</div>
+                  <input
+                    value={s.full_name}
+                    onChange={(e) => updateSlot(idx, 'full_name', e.target.value)}
+                    placeholder="Nama Lengkap"
+                    className="w-full px-2.5 py-1.5 text-xs msa-input"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <div className="text-[10px] uppercase text-white/50 mb-0.5">MLBB ID / Server</div>
+                  <div className="flex gap-1">
+                    <input
+                      value={s.game_id}
+                      onChange={(e) => updateSlot(idx, 'game_id', e.target.value)}
+                      placeholder="User ID"
+                      className="w-2/3 px-2 py-1.5 text-xs msa-input"
+                    />
+                    <input
+                      value={s.game_server}
+                      onChange={(e) => updateSlot(idx, 'game_server', e.target.value)}
+                      placeholder="Srv"
+                      className="w-1/3 px-2 py-1.5 text-xs msa-input"
+                    />
+                  </div>
+                </div>
+                <div className="md:col-span-2">
+                  <div className="text-[10px] uppercase text-white/50 mb-0.5">Role</div>
+                  <select
+                    value={s.role}
+                    onChange={(e) => updateSlot(idx, 'role', e.target.value)}
+                    className="w-full px-2 py-1.5 text-xs msa-input"
+                  >
+                    {MLBB_ROLES.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="md:col-span-3 flex items-center justify-end gap-1.5 flex-wrap">
+                  <label className="text-[11px] flex items-center gap-1 text-white/75 mr-1 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={s.is_captain}
+                      onChange={(e) => updateSlot(idx, 'is_captain', e.target.checked)}
+                    />
+                    CPT
+                  </label>
+                  <label className="px-2.5 py-1.5 text-[11px] uppercase msa-btn-ghost cursor-pointer">
+                    Foto
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handlePhotoUpload(idx, e)}
+                      className="hidden"
+                    />
+                  </label>
+                  {s.photo_url && (
+                    <button
+                      type="button"
+                      onClick={() => updateSlot(idx, 'photo_url', '')}
+                      className="px-2 py-1.5 text-[11px] text-white/55 hover:text-[#F472B6]"
+                    >
+                      Hapus
+                    </button>
+                  )}
+                  {idx >= 5 && (
+                    <button
+                      type="button"
+                      onClick={() => setSlots((prev) => prev.filter((_, i) => i !== idx))}
+                      className="p-1.5 text-[#F472B6] hover:bg-[#E5137E]/20"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   )}
                 </div>
               </div>
-              <div className="md:col-span-2">
-                <div className="text-[10px] font-bold uppercase text-amber-300 mb-0.5">
-                  {idx < 5 ? `Inti #${idx + 1}` : `Cadangan #${idx - 4}`} (IGN)
-                </div>
-                <input
-                  value={s.in_game_name}
-                  onChange={(e) => updateSlot(idx, 'in_game_name', e.target.value)}
-                  placeholder="Nickname MLBB"
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                />
-              </div>
-              <div className="md:col-span-2">
-                <div className="text-[10px] text-slate-400 mb-0.5">Nama Asli Siswa</div>
-                <input
-                  value={s.full_name}
-                  onChange={(e) => updateSlot(idx, 'full_name', e.target.value)}
-                  placeholder="Nama Lengkap"
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                />
-              </div>
-              <div className="md:col-span-2">
-                <div className="text-[10px] text-slate-400 mb-0.5">MLBB ID / Server</div>
-                <div className="flex gap-1">
-                  <input
-                    value={s.game_id}
-                    onChange={(e) => updateSlot(idx, 'game_id', e.target.value)}
-                    placeholder="User ID"
-                    className="w-2/3 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                  />
-                  <input
-                    value={s.game_server}
-                    onChange={(e) => updateSlot(idx, 'game_server', e.target.value)}
-                    placeholder="Srv"
-                    className="w-1/3 px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                  />
-                </div>
-              </div>
-              <div className="md:col-span-2">
-                <div className="text-[10px] text-slate-400 mb-0.5">Role</div>
-                <select
-                  value={s.role}
-                  onChange={(e) => updateSlot(idx, 'role', e.target.value)}
-                  className="w-full px-2 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
-                >
-                  {MLBB_ROLES.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="md:col-span-3 flex items-center justify-end gap-1.5 flex-wrap">
-                <label className="text-[11px] flex items-center gap-1 text-slate-300 mr-1 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={s.is_captain}
-                    onChange={(e) => updateSlot(idx, 'is_captain', e.target.checked)}
-                  />
-                  CPT
-                </label>
-                <label className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold cursor-pointer">
-                  Foto
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => handlePhotoUpload(idx, e)}
-                    className="hidden"
-                  />
-                </label>
-                {s.photo_url && (
-                  <button
-                    type="button"
-                    onClick={() => updateSlot(idx, 'photo_url', '')}
-                    className="px-2 py-1.5 rounded-lg bg-slate-800 text-[11px] text-slate-400 hover:text-rose-300"
-                  >
-                    Hapus Foto
-                  </button>
-                )}
-                {idx >= 5 && (
-                  <button
-                    type="button"
-                    onClick={() => setSlots((prev) => prev.filter((_, i) => i !== idx))}
-                    className="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-300"
-          >
-            Batal
-          </button>
-          <button
-            type="button"
-            disabled={saving}
-            onClick={handleSave}
-            className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold disabled:opacity-50"
-          >
-            {saving ? 'Menyimpan...' : 'Simpan Roster Resmi'}
-          </button>
+          <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+            <button type="button" onClick={onClose} className="px-4 py-2 text-xs uppercase msa-btn-ghost">
+              Batal
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={handleSave}
+              className="px-5 py-2 text-xs uppercase msa-btn-gold msa-cut-sm"
+            >
+              {saving ? 'Menyimpan...' : 'Simpan Roster Resmi'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -312,15 +311,12 @@ export default function AdminTournamentDetailPage() {
   const { id } = useParams();
   const [snapshot, setSnapshot] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState('overview'); // overview | teams | bracket | matches | audit
+  const [tab, setTab] = useState('overview');
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [copiedKey, setCopiedKey] = useState('');
 
-  // Settings form
   const [settingsForm, setSettingsForm] = useState(null);
-
-  // Team forms
   const [newTeam, setNewTeam] = useState({
     institution: '',
     squad_label: '',
@@ -333,7 +329,6 @@ export default function AdminTournamentDetailPage() {
   const [bulkText, setBulkText] = useState('');
   const [editingRosterTeam, setEditingRosterTeam] = useState(null);
 
-  // Bracket generator options
   const [genOpts, setGenOpts] = useState({
     format: 'single_elim',
     bestOf: 3,
@@ -352,7 +347,6 @@ export default function AdminTournamentDetailPage() {
     hasThirdPlace: true
   });
 
-  // Match quick score & schedule state
   const [matchDrafts, setMatchDrafts] = useState({});
   const [autoSched, setAutoSched] = useState({
     startIso: new Date(Date.now() + 3600000).toISOString().slice(0, 16),
@@ -428,7 +422,7 @@ export default function AdminTournamentDetailPage() {
   );
 
   if (loading || !snapshot || !settingsForm) {
-    return <div className="text-sm text-slate-400">Memuat data turnamen...</div>;
+    return <div className="text-sm text-white/55">Memuat data turnamen...</div>;
   }
 
   const { tournament, teams, matches, standings, podium, auditLogs } = snapshot;
@@ -563,7 +557,11 @@ export default function AdminTournamentDetailPage() {
           mvpHero: d.mvpHero || ''
         }
       });
-      flash(status === 'finished' ? 'Hasil disimpan & pemenang dimajukan ke babak berikutnya!' : 'Skor diperbarui realtime!');
+      flash(
+        status === 'finished'
+          ? 'Hasil disimpan & pemenang dimajukan ke babak berikutnya!'
+          : 'Skor diperbarui realtime!'
+      );
       loadSnapshot();
     } catch (err) {
       setError(err.message);
@@ -623,19 +621,16 @@ export default function AdminTournamentDetailPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link
-            to="/admin"
-            className="p-2 rounded-xl bg-slate-900 border border-slate-800 hover:bg-slate-800 text-slate-300"
-          >
+          <Link to="/admin" className="p-2 msa-btn-ghost">
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="font-condensed text-3xl font-extrabold text-white leading-none">
+            <h1 className="font-condensed text-4xl font-black uppercase text-white leading-none">
               {tournament.name}
             </h1>
-            <div className="text-xs text-slate-400 mt-1">
-              {verifiedTeamsCount} tim terverifikasi • {playableMatches.length} pertandingan • Format{' '}
-              <span className="text-amber-300 font-semibold">{tournament.format}</span>
+            <div className="text-xs text-white/55 mt-1 font-mono">
+              {verifiedTeamsCount} TIM RESMI // {playableMatches.length} MATCH //{' '}
+              <span className="text-[#FFD447] uppercase font-bold">{tournament.format}</span>
             </div>
           </div>
         </div>
@@ -644,40 +639,40 @@ export default function AdminTournamentDetailPage() {
           <button
             type="button"
             onClick={() => copyText('pubUrl', publicUrl)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase msa-btn-ghost"
           >
-            {copiedKey === 'pubUrl' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedKey === 'pubUrl' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[#F7A600]" />}
             Salin Link Publik
           </button>
           <a
             href={publicUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase msa-btn-gold msa-cut-sm"
           >
-            <ExternalLink className="w-3.5 h-3.5" /> Buka Portal Peserta
+            <ExternalLink className="w-3.5 h-3.5" /> Portal Peserta
           </a>
         </div>
       </div>
 
       {notice && (
-        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200">
+        <div className="border border-emerald-500/45 bg-emerald-500/15 px-4 py-2.5 text-xs text-emerald-200">
           {notice}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-200">
+        <div className="border border-[#E5137E] bg-[#E5137E]/15 px-4 py-2.5 text-xs text-pink-200">
           {error}
         </div>
       )}
 
-      {/* Tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b border-slate-800">
+      {/* Broadcast Navigation Tabs */}
+      <div className="flex gap-1 overflow-x-auto border-b border-white/15 bg-[#120B21] px-2">
         {[
           { id: 'overview', label: 'Pengaturan & OBS Sync', icon: Settings },
           { id: 'teams', label: `Tim & Roster (${teams.length})`, icon: Users },
-          { id: 'bracket', label: 'Generator & Preview Bagan', icon: GitFork },
-          { id: 'matches', label: `Jadwal & Input Skor (${playableMatches.length})`, icon: Calendar },
+          { id: 'bracket', label: 'Bagan & Preview', icon: GitFork },
+          { id: 'matches', label: `Jadwal & Skor (${playableMatches.length})`, icon: Calendar },
           { id: 'audit', label: 'Log Audit', icon: History }
         ].map((item) => {
           const Icon = item.icon;
@@ -686,13 +681,13 @@ export default function AdminTournamentDetailPage() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold border-b-2 whitespace-nowrap transition ${
+              className={`inline-flex items-center gap-1.5 px-4 py-3 font-condensed text-lg font-black uppercase tracking-wider border-b-[3px] whitespace-nowrap transition ${
                 tab === item.id
-                  ? 'border-amber-400 text-amber-300'
-                  : 'border-transparent text-slate-400 hover:text-white'
+                  ? 'border-[#F7A600] text-[#FFD447] bg-[#6C0E67]/35'
+                  : 'border-transparent text-white/55 hover:text-white'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" /> {item.label}
+              <Icon className="w-4 h-4" /> {item.label}
             </button>
           );
         })}
@@ -701,44 +696,41 @@ export default function AdminTournamentDetailPage() {
       {/* TAB 1: OVERVIEW & OBS SYNC */}
       {tab === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <form
-            onSubmit={handleSaveSettings}
-            className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4"
-          >
-            <h2 className="text-sm font-bold text-amber-300 uppercase tracking-wider">
-              Pengaturan Turnamen
+          <form onSubmit={handleSaveSettings} className="lg:col-span-2 msa-panel p-5 space-y-4 msa-cut-sm">
+            <h2 className="font-condensed text-2xl font-black uppercase text-[#FFD447] border-b border-white/10 pb-2">
+              PENGATURAN TURNAMEN
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Nama Turnamen</label>
+                <label className="block text-[11px] uppercase text-white/55 mb-1">Nama Turnamen</label>
                 <input
                   value={settingsForm.name}
                   onChange={(e) => setSettingsForm({ ...settingsForm, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Slug URL</label>
+                <label className="block text-[11px] uppercase text-white/55 mb-1">Slug URL</label>
                 <input
                   value={settingsForm.slug}
                   onChange={(e) => setSettingsForm({ ...settingsForm, slug: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white font-mono"
+                  className="w-full px-3 py-2 text-sm font-mono msa-input"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Subjudul / Event</label>
+                <label className="block text-[11px] uppercase text-white/55 mb-1">Subjudul / Event</label>
                 <input
                   value={settingsForm.subtitle}
                   onChange={(e) => setSettingsForm({ ...settingsForm, subtitle: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Status Publikasi</label>
+                <label className="block text-[11px] uppercase text-white/55 mb-1">Status Publikasi</label>
                 <select
                   value={settingsForm.status}
                   onChange={(e) => setSettingsForm({ ...settingsForm, status: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 >
                   <option value="draft">Draft (Tersembunyi)</option>
                   <option value="registration">Pendaftaran Dibuka</option>
@@ -747,24 +739,24 @@ export default function AdminTournamentDetailPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Layout Default Bagan Publik</label>
+                <label className="block text-[11px] uppercase text-white/55 mb-1">Layout Bagan Publik</label>
                 <select
                   value={settingsForm.bracket_layout}
                   onChange={(e) => setSettingsForm({ ...settingsForm, bracket_layout: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 >
                   <option value="split">Split Kanan–Kiri (Final & Juara 3/4 di Tengah)</option>
                   <option value="standard">Standar (Kiri → Kanan)</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Best-Of Default</label>
+                <label className="block text-[11px] uppercase text-white/55 mb-1">Best-Of Default</label>
                 <select
                   value={settingsForm.default_best_of}
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, default_best_of: Number(e.target.value) })
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 >
                   <option value={1}>BO1</option>
                   <option value={3}>BO3</option>
@@ -774,7 +766,7 @@ export default function AdminTournamentDetailPage() {
               </div>
             </div>
 
-            <div className="space-y-2 text-xs pt-2 border-t border-slate-800">
+            <div className="space-y-2 text-xs pt-2 border-t border-white/10 text-white/80">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -808,17 +800,17 @@ export default function AdminTournamentDetailPage() {
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Logo Turnamen</label>
+              <label className="block text-[11px] uppercase text-white/55 mb-1">Logo Turnamen</label>
               <div className="flex items-center gap-3">
                 {settingsForm.logo_url && (
                   <img
                     src={settingsForm.logo_url}
                     alt=""
-                    className="w-12 h-12 rounded-xl object-contain bg-slate-950 p-1 border border-slate-700"
+                    className="w-12 h-12 object-contain bg-[#0B0714] p-1 border border-[#F7A600]/50"
                   />
                 )}
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer">
-                  <Upload className="w-3.5 h-3.5 text-amber-400" /> Upload Logo
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase msa-btn-ghost cursor-pointer">
+                  <Upload className="w-3.5 h-3.5 text-[#F7A600]" /> Upload Logo
                   <input
                     type="file"
                     accept="image/*"
@@ -835,101 +827,81 @@ export default function AdminTournamentDetailPage() {
             </div>
 
             <div>
-              <label className="block text-xs text-slate-400 mb-1">Peraturan / Informasi Turnamen</label>
+              <label className="block text-[11px] uppercase text-white/55 mb-1">
+                Peraturan / Informasi Turnamen
+              </label>
               <textarea
                 rows={4}
                 value={settingsForm.rules_markdown}
                 onChange={(e) => setSettingsForm({ ...settingsForm, rules_markdown: e.target.value })}
                 placeholder="Tulis peraturan singkat, jadwal technical meeting, dll..."
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                className="w-full px-3 py-2 text-xs msa-input"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs uppercase msa-btn-gold msa-cut-sm"
             >
               <Save className="w-4 h-4" /> Simpan Perubahan
             </button>
           </form>
 
           {/* OBS Sync Credentials Card */}
-          <div className="rounded-2xl border border-indigo-500/35 bg-gradient-to-b from-indigo-950/40 to-slate-900/90 p-5 space-y-4 h-fit">
-            <div className="flex items-center gap-2 text-indigo-300 font-bold text-sm">
-              <Tv className="w-4 h-4" /> KONEKSI APP 2 (OBS CONTROL)
+          <div className="msa-panel-gold overflow-hidden h-fit msa-cut-sm">
+            <div className="px-5 py-3 bg-[#6C0E67] border-b-2 border-[#F7A600] flex items-center gap-2 font-condensed text-2xl font-black uppercase text-white">
+              <Tv className="w-5 h-5 text-[#FFD447]" /> KONEKSI APP 2 (OBS LIVE)
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Masukkan 3 nilai di bawah ini ke panel <b>Portal Sync</b> pada aplikasi OBS Control Anda untuk menarik daftar tim, foto roster 5v5, & jadwal otomatis, serta mengirim skor live langsung ke bagan publik.
-            </p>
+            <div className="p-5 space-y-4">
+              <p className="text-xs text-white/70 leading-relaxed">
+                Tempel 3 nilai berikut ke panel <b>Portal Turnamen Sync</b> di App 2 (<code>overlay-obs</code>) untuk tarik daftar tim, foto roster 5v5, & jadwal otomatis, serta push skor live/final ke bagan publik.
+              </p>
 
-            <div className="space-y-2.5 text-xs">
-              <div>
-                <div className="text-[11px] text-slate-400 mb-1">Portal Base URL</div>
-                <div className="flex gap-1.5">
-                  <input
-                    readOnly
-                    value={origin}
-                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 font-mono text-amber-300 text-[11px]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => copyText('origin', origin)}
-                    className="px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700"
-                  >
-                    {copiedKey === 'origin' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
+              <div className="space-y-3 text-xs">
+                <div>
+                  <div className="text-[10px] font-bold uppercase text-white/50 mb-1">Portal Base URL</div>
+                  <div className="flex gap-1.5">
+                    <input readOnly value={origin} className="flex-1 px-2.5 py-1.5 font-mono text-[#FFD447] text-[11px] msa-input" />
+                    <button type="button" onClick={() => copyText('origin', origin)} className="px-2.5 msa-btn-ghost">
+                      {copiedKey === 'origin' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-[10px] font-bold uppercase text-white/50 mb-1">Slug Turnamen</div>
+                  <div className="flex gap-1.5">
+                    <input readOnly value={tournament.slug} className="flex-1 px-2.5 py-1.5 font-mono text-white text-[11px] msa-input" />
+                    <button type="button" onClick={() => copyText('slug', tournament.slug)} className="px-2.5 msa-btn-ghost">
+                      {copiedKey === 'slug' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <div className="text-[10px] font-bold uppercase text-white/50 mb-1">OBS API Key (Rahasia)</div>
+                  <div className="flex gap-1.5">
+                    <input readOnly value={tournament.obs_api_key} className="flex-1 px-2.5 py-1.5 font-mono text-emerald-300 text-[11px] msa-input" />
+                    <button type="button" onClick={() => copyText('obsKey', tournament.obs_api_key)} className="px-2.5 msa-btn-ghost">
+                      {copiedKey === 'obsKey' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <div className="text-[11px] text-slate-400 mb-1">Slug Turnamen</div>
-                <div className="flex gap-1.5">
-                  <input
-                    readOnly
-                    value={tournament.slug}
-                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 font-mono text-white text-[11px]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => copyText('slug', tournament.slug)}
-                    className="px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700"
-                  >
-                    {copiedKey === 'slug' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <div className="text-[11px] text-slate-400 mb-1">OBS API Key (Rahasia)</div>
-                <div className="flex gap-1.5">
-                  <input
-                    readOnly
-                    value={tournament.obs_api_key}
-                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 font-mono text-emerald-300 text-[11px]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => copyText('obsKey', tournament.obs_api_key)}
-                    className="px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700"
-                  >
-                    {copiedKey === 'obsKey' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!window.confirm('Ganti OBS API Key? Key lama di aplikasi OBS perlu diperbarui.')) return;
+                  await apiFetch(`/api/admin/tournaments/${tournament.id}/rotate-obs-key`, { method: 'POST' });
+                  flash('OBS API Key baru berhasil dibuat.');
+                  loadSnapshot();
+                }}
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2 text-xs uppercase msa-btn-ghost"
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Rotate API Key
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={async () => {
-                if (!window.confirm('Ganti OBS API Key? Key lama di aplikasi OBS perlu diperbarui.')) return;
-                await apiFetch(`/api/admin/tournaments/${tournament.id}/rotate-obs-key`, { method: 'POST' });
-                flash('OBS API Key baru berhasil dibuat.');
-                loadSnapshot();
-              }}
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
-            >
-              <RefreshCw className="w-3.5 h-3.5" /> Buat Ulang (Rotate) API Key
-            </button>
           </div>
         </div>
       )}
@@ -938,50 +910,46 @@ export default function AdminTournamentDetailPage() {
       {tab === 'teams' && (
         <div className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Add Single Team */}
-            <form
-              onSubmit={handleAddTeam}
-              className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 space-y-3"
-            >
-              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                Tambah Tim Baru (Dukung Multi-Tim per Sekolah)
+            <form onSubmit={handleAddTeam} className="msa-panel p-4 space-y-3 msa-cut-sm">
+              <h3 className="font-condensed text-xl font-black uppercase text-[#FFD447]">
+                TAMBAH TIM BARU (DUKUNG MULTI-TIM SEKOLAH)
               </h3>
               <div className="grid grid-cols-3 gap-2">
                 <input
                   required
                   value={newTeam.institution}
                   onChange={(e) => setNewTeam({ ...newTeam, institution: e.target.value })}
-                  placeholder="Nama Sekolah (mis: SMPN 1 PUGER)"
-                  className="col-span-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                  placeholder="Nama Sekolah (SMPN 1 PUGER)"
+                  className="col-span-2 px-3 py-2 text-xs msa-input"
                 />
                 <input
                   value={newTeam.squad_label}
                   onChange={(e) => setNewTeam({ ...newTeam, squad_label: e.target.value })}
                   placeholder="Tim A / B (ops)"
-                  className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                  className="px-3 py-2 text-xs msa-input"
                 />
                 <input
                   value={newTeam.short_name}
                   onChange={(e) => setNewTeam({ ...newTeam, short_name: e.target.value })}
-                  placeholder="Tag (mis: PGR-A)"
-                  className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                  placeholder="Tag (PGR-A)"
+                  className="px-3 py-2 text-xs msa-input"
                 />
                 <input
                   value={newTeam.captain_name}
                   onChange={(e) => setNewTeam({ ...newTeam, captain_name: e.target.value })}
                   placeholder="Kapten / Pembina"
-                  className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                  className="px-3 py-2 text-xs msa-input"
                 />
                 <input
                   value={newTeam.captain_contact}
                   onChange={(e) => setNewTeam({ ...newTeam, captain_contact: e.target.value })}
                   placeholder="No. WA (privat)"
-                  className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                  className="px-3 py-2 text-xs msa-input"
                 />
               </div>
               <div className="flex items-center justify-between gap-2">
-                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer">
-                  <Upload className="w-3.5 h-3.5 text-amber-400" />
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase msa-btn-ghost cursor-pointer">
+                  <Upload className="w-3.5 h-3.5 text-[#F7A600]" />
                   {newTeam.logo_url ? 'Logo Siap ✓' : 'Upload Logo'}
                   <input
                     type="file"
@@ -995,47 +963,42 @@ export default function AdminTournamentDetailPage() {
                     className="hidden"
                   />
                 </label>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs"
-                >
+                <button type="submit" className="inline-flex items-center gap-1 px-4 py-2 text-xs uppercase msa-btn-gold">
                   <Plus className="w-3.5 h-3.5" /> Tambah Tim
                 </button>
               </div>
             </form>
 
-            {/* Bulk Import */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 space-y-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                Import Massal Tim (Paste dari Excel / Daftar Sekolah)
+            <div className="msa-panel p-4 space-y-2.5 msa-cut-sm">
+              <h3 className="font-condensed text-xl font-black uppercase text-white">
+                IMPORT MASSAL (PASTE EXCEL / DAFTAR SEKOLAH)
               </h3>
               <textarea
                 rows={4}
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
                 placeholder={'Satu tim per baris, contoh:\nSMPN 1 PUGER (A)\nSMPN 1 PUGER (B)\nMTS AL-AMIEN AMBULU (A)\nSMPN 6 JEMBER'}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white"
+                className="w-full px-3 py-2 text-xs font-mono msa-input"
               />
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] text-slate-400">
-                  Otomatis mendeteksi <code>(A)</code>/<code>(B)</code> sebagai multi-tim dari sekolah yang sama!
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] text-white/50">
+                  Otomatis mendeteksi <code>(A)</code>/<code>(B)</code> sebagai multi-tim dari sekolah yang sama.
                 </span>
                 <button
                   type="button"
                   onClick={handleBulkImport}
-                  className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs"
+                  className="px-4 py-1.5 text-xs uppercase msa-btn-magenta shrink-0"
                 >
-                  Import Daftar Tim
+                  Import Tim
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Teams List */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
-            <div className="px-4 py-3 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <div className="text-sm font-bold text-white">
-                Daftar Tim ({teams.length}) — Klik tombol <b>+ Tim B/C</b> untuk sekolah dengan lebih dari 1 tim
+          <div className="msa-panel overflow-hidden msa-cut-sm">
+            <div className="px-4 py-2.5 bg-[#6C0E67] border-b-2 border-[#F7A600] flex flex-wrap items-center justify-between gap-2">
+              <div className="font-condensed text-2xl font-black uppercase text-white">
+                DAFTAR TIM ({teams.length})
               </div>
               <button
                 type="button"
@@ -1047,15 +1010,15 @@ export default function AdminTournamentDetailPage() {
                   flash('Urutan seed berhasil diacak.');
                   loadSnapshot();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase bg-black/30 hover:bg-black/55 text-[#FFD447] font-bold"
               >
-                <Shuffle className="w-3.5 h-3.5 text-amber-400" /> Acak Seeding
+                <Shuffle className="w-3.5 h-3.5" /> Acak Seeding
               </button>
             </div>
 
-            <div className="divide-y divide-slate-800">
+            <div className="divide-y divide-white/10">
               {teams.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-white/45">
                   Belum ada tim terdaftar. Tambahkan manual atau paste daftar sekolah di atas.
                 </div>
               ) : (
@@ -1064,19 +1027,19 @@ export default function AdminTournamentDetailPage() {
                   return (
                     <div
                       key={t.id}
-                      className="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-800/30"
+                      className="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-white/[0.03]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-7 text-center text-xs font-mono text-slate-400">
+                        <span className="w-7 text-center text-xs font-mono text-[#FFD447]">
                           #{t.seed_order}
                         </span>
-                        <label className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+                        <label className="w-10 h-10 bg-[#0B0714] border border-white/15 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
                           {t.logo_url ? (
                             <img src={t.logo_url} alt="" className="w-full h-full object-contain p-1" />
                           ) : (
                             <span
-                              className="w-full h-full flex items-center justify-center text-[10px] font-bold text-white"
-                              style={{ backgroundColor: t.color || '#334155' }}
+                              className="w-full h-full flex items-center justify-center font-condensed text-sm font-black text-white"
+                              style={{ backgroundColor: t.color || '#382985' }}
                             >
                               {t.short_name}
                             </span>
@@ -1100,29 +1063,29 @@ export default function AdminTournamentDetailPage() {
 
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-condensed text-xl font-extrabold text-white">
+                            <span className="font-condensed text-2xl font-black uppercase text-white leading-none">
                               {t.name}
                             </span>
                             {t.squad_label && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 bg-[#6C0E67] text-[#FFD447] font-bold">
                                 TIM {t.squad_label}
                               </span>
                             )}
                             <span
-                              className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                              className={`text-[10px] px-2 py-0.5 uppercase font-bold ${
                                 t.status === 'verified'
                                   ? 'bg-emerald-500/20 text-emerald-300'
                                   : t.status === 'pending'
-                                  ? 'bg-amber-500/20 text-amber-300'
-                                  : 'bg-rose-500/20 text-rose-300'
+                                  ? 'bg-[#F7A600]/20 text-[#FFD447]'
+                                  : 'bg-[#E5137E]/20 text-pink-200'
                               }`}
                             >
                               {t.status}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-400">
-                            Sekolah: <b className="text-slate-300">{t.institution || t.name}</b> • Roster:{' '}
-                            <span className={starterCount >= 5 ? 'text-emerald-400 font-bold' : 'text-amber-300'}>
+                          <div className="text-[11px] text-white/55 mt-0.5">
+                            Sekolah: <b className="text-white/80">{t.institution || t.name}</b> • Roster:{' '}
+                            <span className={starterCount >= 5 ? 'text-emerald-400 font-bold' : 'text-[#FFD447]'}>
                               {starterCount}/5 Inti
                             </span>
                             {t.captain_contact && <span> • WA: {t.captain_contact}</span>}
@@ -1141,8 +1104,7 @@ export default function AdminTournamentDetailPage() {
                               });
                               loadSnapshot();
                             }}
-                            className="px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-amber-300"
-                            title="Grup"
+                            className="px-2 py-1.5 text-xs text-[#FFD447] msa-input"
                           >
                             <option value="">Auto Grup</option>
                             {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((g) => (
@@ -1163,7 +1125,7 @@ export default function AdminTournamentDetailPage() {
                               flash(`${t.name} diverifikasi!`);
                               loadSnapshot();
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-emerald-600 text-white text-xs font-bold uppercase"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" /> Verifikasi
                           </button>
@@ -1171,15 +1133,15 @@ export default function AdminTournamentDetailPage() {
                         <button
                           type="button"
                           onClick={() => handleDuplicateSquad(t)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-indigo-300"
-                          title="Tambah tim B / C untuk sekolah yang sama (copy logo & sekolah otomatis)"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs uppercase msa-btn-ghost"
+                          title="Tambah tim B / C untuk sekolah yang sama"
                         >
-                          <CopyPlus className="w-3.5 h-3.5" /> + Tim B/C
+                          <CopyPlus className="w-3.5 h-3.5 text-[#F472B6]" /> + Tim B/C
                         </button>
                         <button
                           type="button"
                           onClick={() => setEditingRosterTeam(t)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-300"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-gold"
                         >
                           <Users className="w-3.5 h-3.5" /> Roster 5v5
                         </button>
@@ -1190,7 +1152,7 @@ export default function AdminTournamentDetailPage() {
                             await apiFetch(`/api/admin/teams/${t.id}`, { method: 'DELETE' });
                             loadSnapshot();
                           }}
-                          className="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15"
+                          className="p-1.5 text-[#F472B6] hover:bg-[#E5137E]/20"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1208,18 +1170,18 @@ export default function AdminTournamentDetailPage() {
       {tab === 'bracket' && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300">
-                Generator Bagan Otomatis ({verifiedTeamsCount} Tim Terverifikasi)
+            <div className="msa-panel p-5 space-y-4 msa-cut-sm">
+              <h3 className="font-condensed text-2xl font-black uppercase text-[#FFD447]">
+                GENERATOR BAGAN OTOMATIS ({verifiedTeamsCount} TIM RESMI)
               </h3>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block text-slate-400 mb-1">Format Turnamen</label>
+                  <label className="block text-white/55 mb-1 uppercase text-[10px]">Format Turnamen</label>
                   <select
                     value={genOpts.format}
                     onChange={(e) => setGenOpts({ ...genOpts, format: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 msa-input"
                   >
                     <option value="single_elim">Single Elimination</option>
                     <option value="double_elim">Double Elimination</option>
@@ -1227,11 +1189,11 @@ export default function AdminTournamentDetailPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Best-Of Babak Reguler</label>
+                  <label className="block text-white/55 mb-1 uppercase text-[10px]">BO Reguler</label>
                   <select
                     value={genOpts.bestOf}
                     onChange={(e) => setGenOpts({ ...genOpts, bestOf: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 msa-input"
                   >
                     <option value={1}>BO1</option>
                     <option value={3}>BO3</option>
@@ -1239,11 +1201,11 @@ export default function AdminTournamentDetailPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Best-Of Grand Final</label>
+                  <label className="block text-white/55 mb-1 uppercase text-[10px]">BO Grand Final</label>
                   <select
                     value={genOpts.finalBestOf}
                     onChange={(e) => setGenOpts({ ...genOpts, finalBestOf: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 msa-input"
                   >
                     <option value={1}>BO1</option>
                     <option value={3}>BO3</option>
@@ -1253,27 +1215,27 @@ export default function AdminTournamentDetailPage() {
                 </div>
                 {genOpts.format === 'group_playoff' && (
                   <div>
-                    <label className="block text-slate-400 mb-1">Jumlah Grup</label>
+                    <label className="block text-white/55 mb-1 uppercase text-[10px]">Jumlah Grup</label>
                     <input
                       type="number"
                       min={1}
                       max={16}
                       value={genOpts.groupCount}
                       onChange={(e) => setGenOpts({ ...genOpts, groupCount: Number(e.target.value) })}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                      className="w-full px-3 py-2 msa-input"
                     />
                   </div>
                 )}
               </div>
 
-              <div className="space-y-1.5 text-xs">
+              <div className="space-y-1.5 text-xs text-white/80">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={genOpts.separateSameSchool}
                     onChange={(e) => setGenOpts({ ...genOpts, separateSameSchool: e.target.checked })}
                   />
-                  <span>Proteksi Anti-Same-School (Tim A & Tim B dipisah Kiri/Kanan atau beda Grup)</span>
+                  <span>Proteksi Anti-Same-School (pisah Tim A & Tim B Kiri/Kanan atau beda Grup)</span>
                 </label>
                 {genOpts.format === 'single_elim' && (
                   <label className="flex items-center gap-2 cursor-pointer">
@@ -1292,7 +1254,7 @@ export default function AdminTournamentDetailPage() {
                       checked={genOpts.hasGrandFinalReset}
                       onChange={(e) => setGenOpts({ ...genOpts, hasGrandFinalReset: e.target.checked })}
                     />
-                    <span>Aktifkan Grand Final Reset (jika Juara Lower menang di GF1)</span>
+                    <span>Aktifkan Grand Final Reset (jika Juara Lower menang GF1)</span>
                   </label>
                 )}
                 {genOpts.format === 'group_playoff' && (
@@ -1304,7 +1266,7 @@ export default function AdminTournamentDetailPage() {
                         setGenOpts({ ...genOpts, resetGroupAssignments: e.target.checked })
                       }
                     />
-                    <span>Bagi ulang semua grup otomatis (abaikan grup manual sebelumnya)</span>
+                    <span>Bagi ulang semua grup otomatis</span>
                   </label>
                 )}
               </div>
@@ -1313,9 +1275,9 @@ export default function AdminTournamentDetailPage() {
                 <button
                   type="button"
                   onClick={handleGenerateBracket}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs uppercase msa-btn-gold msa-cut-sm"
                 >
-                  <Sparkles className="w-4 h-4" /> Generate Bagan Sekarang
+                  <Sparkles className="w-4 h-4" /> Generate Bagan
                 </button>
                 {matches.length > 0 && (
                   <button
@@ -1326,7 +1288,7 @@ export default function AdminTournamentDetailPage() {
                       flash('Bagan di-reset.');
                       loadSnapshot();
                     }}
-                    className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold"
+                    className="px-3.5 py-2.5 text-xs font-extrabold uppercase bg-[#E5137E]/20 text-pink-200 border border-[#E5137E]/40"
                   >
                     Reset Bagan
                   </button>
@@ -1334,28 +1296,27 @@ export default function AdminTournamentDetailPage() {
               </div>
             </div>
 
-            {/* Promote Group Stage -> Playoff */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-emerald-300">
-                Promosi Klasemen Fase Grup → Babak Playoff
+            <div className="msa-panel p-5 space-y-4 msa-cut-sm">
+              <h3 className="font-condensed text-2xl font-black uppercase text-emerald-300">
+                PROMOSI KLASEMEN GRUP → PLAYOFF
               </h3>
-              <p className="text-xs text-slate-400">
-                Khusus format <b>Fase Grup + Playoff</b>. Setelah pertandingan grup selesai, klik tombol di bawah untuk mengambil Top-N tiap grup secara <i>cross-seeding</i> ke babak gugur.
+              <p className="text-xs text-white/60">
+                Khusus format <b>Fase Grup + Playoff</b>. Ambil Top-N tiap grup secara <i>cross-seeding</i> ke babak gugur Single atau Double Elimination.
               </p>
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="block text-slate-400 mb-1">Format Playoff</label>
+                  <label className="block text-white/55 mb-1 uppercase text-[10px]">Format Playoff</label>
                   <select
                     value={playoffOpts.playoffFormat}
                     onChange={(e) => setPlayoffOpts({ ...playoffOpts, playoffFormat: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 msa-input"
                   >
                     <option value="single_elim">Single Elimination (+ Juara 3/4)</option>
                     <option value="double_elim">Double Elimination</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Tim Lolos per Grup</label>
+                  <label className="block text-white/55 mb-1 uppercase text-[10px]">Lolos per Grup</label>
                   <input
                     type="number"
                     min={1}
@@ -1364,16 +1325,16 @@ export default function AdminTournamentDetailPage() {
                     onChange={(e) =>
                       setPlayoffOpts({ ...playoffOpts, advancePerGroup: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                    className="w-full px-3 py-2 msa-input"
                   />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handlePromotePlayoff}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-extrabold uppercase bg-[#0F5A02] hover:bg-emerald-700 border border-emerald-400/40 text-white"
               >
-                <GitFork className="w-4 h-4" /> Generate Playoff dari Klasemen Grup
+                <GitFork className="w-4 h-4" /> Generate Playoff dari Klasemen
               </button>
             </div>
           </div>
@@ -1396,51 +1357,46 @@ export default function AdminTournamentDetailPage() {
       {/* TAB 4: SCHEDULE & FAST SCORE CONTROLS */}
       {tab === 'matches' && (
         <div className="space-y-4">
-          {/* Auto-Schedule Bar */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 flex flex-wrap items-end gap-3 text-xs">
+          <div className="msa-panel p-4 flex flex-wrap items-end gap-3 text-xs msa-cut-sm">
             <div>
-              <label className="block text-slate-400 mb-1">Mulai Jam / Tanggal</label>
+              <label className="block text-white/55 mb-1 uppercase text-[10px]">Mulai Jam / Tanggal</label>
               <input
                 type="datetime-local"
                 value={autoSched.startIso}
                 onChange={(e) => setAutoSched({ ...autoSched, startIso: e.target.value })}
-                className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                className="px-3 py-1.5 msa-input"
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Interval (Menit)</label>
+              <label className="block text-white/55 mb-1 uppercase text-[10px]">Interval (Menit)</label>
               <input
                 type="number"
                 min={10}
                 max={360}
                 value={autoSched.intervalMinutes}
                 onChange={(e) => setAutoSched({ ...autoSched, intervalMinutes: Number(e.target.value) })}
-                className="w-24 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                className="w-24 px-3 py-1.5 msa-input"
               />
             </div>
             <div>
-              <label className="block text-slate-400 mb-1">Filter Hari (Opsional)</label>
+              <label className="block text-white/55 mb-1 uppercase text-[10px]">Filter Hari</label>
               <input
                 type="number"
                 min={1}
                 placeholder="Semua"
                 value={autoSched.dayNumber}
                 onChange={(e) => setAutoSched({ ...autoSched, dayNumber: e.target.value })}
-                className="w-24 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white"
+                className="w-24 px-3 py-1.5 msa-input"
               />
             </div>
-            <button
-              type="button"
-              onClick={handleAutoSchedule}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
-            >
+            <button type="button" onClick={handleAutoSchedule} className="px-4 py-2 text-xs uppercase msa-btn-magenta">
               Terapkan Auto-Jadwal
             </button>
           </div>
 
           {playableMatches.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-400 text-sm">
-              Belum ada pertandingan. Generate bagan di tab <b>Generator & Preview Bagan</b> terlebih dahulu.
+            <div className="msa-panel p-8 text-center text-white/50 text-sm">
+              Belum ada pertandingan. Generate bagan di tab <b>Bagan & Preview</b> terlebih dahulu.
             </div>
           ) : (
             <div className="space-y-3">
@@ -1462,22 +1418,22 @@ export default function AdminTournamentDetailPage() {
                 return (
                   <div
                     key={m.id}
-                    className={`rounded-2xl border p-4 space-y-3 bg-slate-900/85 ${
+                    className={`msa-panel overflow-hidden msa-cut-sm ${
                       m.status === 'live'
-                        ? 'border-rose-500'
+                        ? 'border-[#E5137E]'
                         : isDone
-                        ? 'border-emerald-500/30'
-                        : 'border-slate-800'
+                        ? 'border-emerald-500/35'
+                        : ''
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="px-4 py-2 bg-[#0B0714] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 font-bold">
-                        <span className="px-2 py-0.5 rounded bg-slate-950 font-mono text-amber-300">
+                        <span className="px-2 py-0.5 bg-[#6C0E67] font-mono text-[#FFD447]">
                           {m.match_code}
                         </span>
-                        <span className="text-indigo-300">{m.round_label}</span>
-                        <span className="text-slate-500">•</span>
-                        <span className="uppercase text-slate-400">{m.status}</span>
+                        <span className="text-white uppercase">{m.round_label}</span>
+                        <span className="text-white/35">//</span>
+                        <span className="uppercase text-[#F472B6]">{m.status}</span>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1491,7 +1447,7 @@ export default function AdminTournamentDetailPage() {
                               [m.id]: { ...d, day_number: Number(e.target.value) }
                             }))
                           }
-                          className="w-16 px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                          className="w-16 px-2 py-1 text-xs msa-input"
                           title="Hari ke-"
                         />
                         <select
@@ -1502,7 +1458,7 @@ export default function AdminTournamentDetailPage() {
                               [m.id]: { ...d, best_of: Number(e.target.value) }
                             }))
                           }
-                          className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                          className="px-2 py-1 text-xs msa-input"
                         >
                           <option value={1}>BO1</option>
                           <option value={3}>BO3</option>
@@ -1515,122 +1471,136 @@ export default function AdminTournamentDetailPage() {
                           onChange={(e) =>
                             setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, scheduled_at: e.target.value } }))
                           }
-                          className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white"
+                          className="px-2 py-1 text-xs msa-input"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveMatchMeta(m.id)}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold"
+                          className="px-2.5 py-1 text-xs uppercase msa-btn-ghost"
                         >
                           Simpan Jadwal
                         </button>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-                      <div className="lg:col-span-3 font-condensed text-xl font-extrabold text-white lg:text-right truncate">
-                        {tA ? tA.name : <span className="text-slate-500 italic font-sans text-xs">{m.team_a_placeholder || 'TBD'}</span>}
-                      </div>
+                    <div className="p-4 space-y-3">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                        <div className="lg:col-span-3 font-condensed text-2xl font-black uppercase text-white lg:text-right truncate">
+                          {tA ? (
+                            tA.name
+                          ) : (
+                            <span className="text-white/35 italic font-sans text-xs normal-case">
+                              {m.team_a_placeholder || 'TBD'}
+                            </span>
+                          )}
+                        </div>
 
-                      <div className="lg:col-span-2 flex items-center justify-center gap-2">
-                        <input
-                          type="number"
-                          min={0}
-                          max={7}
-                          disabled={!ready}
-                          value={d.scoreA}
-                          onChange={(e) =>
-                            setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, scoreA: Number(e.target.value) } }))
-                          }
-                          className="w-14 py-1.5 text-center rounded-xl bg-slate-950 border border-slate-700 font-black text-lg text-white"
-                        />
-                        <span className="text-slate-500 font-bold">:</span>
-                        <input
-                          type="number"
-                          min={0}
-                          max={7}
-                          disabled={!ready}
-                          value={d.scoreB}
-                          onChange={(e) =>
-                            setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, scoreB: Number(e.target.value) } }))
-                          }
-                          className="w-14 py-1.5 text-center rounded-xl bg-slate-950 border border-slate-700 font-black text-lg text-white"
-                        />
-                      </div>
+                        <div className="lg:col-span-2 flex items-center justify-center gap-2">
+                          <input
+                            type="number"
+                            min={0}
+                            max={7}
+                            disabled={!ready}
+                            value={d.scoreA}
+                            onChange={(e) =>
+                              setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, scoreA: Number(e.target.value) } }))
+                            }
+                            className="w-14 py-1.5 text-center font-condensed text-2xl font-black msa-input"
+                          />
+                          <span className="text-[#F7A600] font-black">:</span>
+                          <input
+                            type="number"
+                            min={0}
+                            max={7}
+                            disabled={!ready}
+                            value={d.scoreB}
+                            onChange={(e) =>
+                              setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, scoreB: Number(e.target.value) } }))
+                            }
+                            className="w-14 py-1.5 text-center font-condensed text-2xl font-black msa-input"
+                          />
+                        </div>
 
-                      <div className="lg:col-span-3 font-condensed text-xl font-extrabold text-white truncate">
-                        {tB ? tB.name : <span className="text-slate-500 italic font-sans text-xs">{m.team_b_placeholder || 'TBD'}</span>}
-                      </div>
+                        <div className="lg:col-span-3 font-condensed text-2xl font-black uppercase text-white truncate">
+                          {tB ? (
+                            tB.name
+                          ) : (
+                            <span className="text-white/35 italic font-sans text-xs normal-case">
+                              {m.team_b_placeholder || 'TBD'}
+                            </span>
+                          )}
+                        </div>
 
-                      <div className="lg:col-span-4 flex flex-wrap items-center justify-end gap-1.5 text-xs">
-                        {ready && !isDone && (
-                          <>
+                        <div className="lg:col-span-4 flex flex-wrap items-center justify-end gap-1.5 text-xs">
+                          {ready && !isDone && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleMatchResult(m.id, 'live')}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-magenta"
+                              >
+                                <Play className="w-3 h-3" /> Set LIVE
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleMatchResult(m.id, 'finished')}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-gold"
+                              >
+                                <CheckCircle2 className="w-3.5 h-3.5" /> Selesai & Majukan
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const pick = window.prompt(
+                                    `Pilih pemenang Walkover (WO):\nKetik A untuk ${tA.name}\nKetik B untuk ${tB.name}`
+                                  );
+                                  if (!pick) return;
+                                  const up = pick.trim().toUpperCase();
+                                  if (up === 'A') handleMatchResult(m.id, 'walkover', m.team_a_id);
+                                  else if (up === 'B') handleMatchResult(m.id, 'walkover', m.team_b_id);
+                                }}
+                                className="px-2.5 py-1.5 text-xs uppercase msa-btn-ghost"
+                              >
+                                WO
+                              </button>
+                            </>
+                          )}
+                          {isDone && (
                             <button
                               type="button"
-                              onClick={() => handleMatchResult(m.id, 'live')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold"
+                              onClick={() => handleUndoMatch(m.id)}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-ghost text-[#FFD447]"
                             >
-                              <Play className="w-3 h-3" /> Set LIVE / Update Skor
+                              <RotateCcw className="w-3.5 h-3.5" /> Undo Hasil
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => handleMatchResult(m.id, 'finished')}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5" /> Selesai & Majukan
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const pick = window.prompt(
-                                  `Pilih pemenang Walkover (WO):\nKetik A untuk ${tA.name}\nKetik B untuk ${tB.name}`
-                                );
-                                if (!pick) return;
-                                const up = pick.trim().toUpperCase();
-                                if (up === 'A') handleMatchResult(m.id, 'walkover', m.team_a_id);
-                                else if (up === 'B') handleMatchResult(m.id, 'walkover', m.team_b_id);
-                              }}
-                              className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 font-bold"
-                            >
-                              WO
-                            </button>
-                          </>
-                        )}
-                        {isDone && (
-                          <button
-                            type="button"
-                            onClick={() => handleUndoMatch(m.id)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold"
-                          >
-                            <RotateCcw className="w-3.5 h-3.5" /> Undo Hasil
-                          </button>
-                        )}
+                          )}
+                        </div>
                       </div>
+
+                      {ready && (
+                        <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10 text-xs">
+                          <input
+                            value={d.mvpName}
+                            onChange={(e) =>
+                              setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, mvpName: e.target.value } }))
+                            }
+                            placeholder="MVP Match (opsional)"
+                            className="px-2.5 py-1 w-44 msa-input"
+                          />
+                          <input
+                            value={d.mvpHero}
+                            onChange={(e) =>
+                              setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, mvpHero: e.target.value } }))
+                            }
+                            placeholder="Hero MVP (opsional)"
+                            className="px-2.5 py-1 w-40 msa-input"
+                          />
+                          <span className="text-white/45 self-center font-mono text-[11px]">
+                            Jadwal: {formatSchedule(m.scheduled_at)}
+                          </span>
+                        </div>
+                      )}
                     </div>
-
-                    {ready && (
-                      <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800/70 text-xs">
-                        <input
-                          value={d.mvpName}
-                          onChange={(e) =>
-                            setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, mvpName: e.target.value } }))
-                          }
-                          placeholder="MVP Match (opsional)"
-                          className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-white w-44"
-                        />
-                        <input
-                          value={d.mvpHero}
-                          onChange={(e) =>
-                            setMatchDrafts((p) => ({ ...p, [m.id]: { ...d, mvpHero: e.target.value } }))
-                          }
-                          placeholder="Hero MVP (opsional)"
-                          className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-white w-40"
-                        />
-                        <span className="text-slate-500 self-center">
-                          Jadwal: {formatSchedule(m.scheduled_at)}
-                        </span>
-                      </div>
-                    )}
                   </div>
                 );
               })}
@@ -1641,22 +1611,22 @@ export default function AdminTournamentDetailPage() {
 
       {/* TAB 5: AUDIT LOGS */}
       {tab === 'audit' && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/80 divide-y divide-slate-800">
+        <div className="msa-panel divide-y divide-white/10 msa-cut-sm">
           {(auditLogs || []).length === 0 ? (
-            <div className="p-8 text-center text-xs text-slate-500">Belum ada catatan audit.</div>
+            <div className="p-8 text-center text-xs text-white/45">Belum ada catatan audit.</div>
           ) : (
             auditLogs.map((log) => (
               <div key={log.id} className="p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-bold mr-2">
+                  <span className="px-2 py-0.5 bg-[#6C0E67] text-[#FFD447] font-mono font-bold mr-2">
                     {log.action}
                   </span>
-                  <span className="text-slate-300 font-semibold">{log.actor}</span>
-                  <div className="text-[11px] text-slate-500 font-mono mt-1">
+                  <span className="text-white font-semibold">{log.actor}</span>
+                  <div className="text-[11px] text-white/45 font-mono mt-1">
                     {JSON.stringify(log.payload)}
                   </div>
                 </div>
-                <span className="text-slate-400">
+                <span className="text-white/45">
                   {new Date(log.created_at).toLocaleString('id-ID')}
                 </span>
               </div>

@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada proyek ini dicatat pada dokumen ini dan disinkronkan dengan `version.json`.
 
+## [1.0.1] - 2026-12-23 — *Semarak Broadcast UI*
+### Diubah
+- **Identitas Visual Khas MSA**: Mengganti tampilan dark slate standar dengan palet resmi grafis siaran MLBB Semarak Aliyah (Obsidian Plum, Royal Magenta `#6C0E67` / `#E5137E`, Emas Juara `#F7A600`, pita Putih Siaran `#FFFFFF` teks hijau `#0F5A02`, serta tipografi `Big Shoulders Display`).
+- **Geometri Broadcast Esports**: Sudut potong diagonal (*chamfered*), strip garis miring emas di tepi atas, blok panggung Putih + Magenta pada beranda & control desk, serta garis pemisah Blue vs Magenta.
+- **Kartu Roster 5v5 Bergaya Poster MSA**: Latar gradasi emas hangat di belakang foto pemain (selaras dengan overlay `/overlay/roster` di App 2 OBS).
+- **Bagan Split Blue Wing vs Magenta Wing**: Konektor siku turnamen (*elbow connectors*) yang mengarahkan sisi Kiri (Blue) & sisi Kanan (Magenta) menuju Championship Stage Emas di tengah.
+
 ## [1.0.0] - 2026-12-23 — *Semarak Core*
 ### Ditambahkan
 - **Engine Bagan 3 Format**:

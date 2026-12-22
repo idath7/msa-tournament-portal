@@ -7,7 +7,7 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [user, setUser] = useState(null);
-  const [version, setVersion] = useState('1.0.0');
+  const [version, setVersion] = useState('1.0.1');
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function AdminLayout() {
       .finally(() => setChecking(false));
 
     apiFetch('/api/meta/version')
-      .then((m) => setVersion(m.version || '1.0.0'))
+      .then((m) => setVersion(m.version || '1.0.1'))
       .catch(() => {});
   }, [navigate]);
 
@@ -28,7 +28,7 @@ export default function AdminLayout() {
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-slate-400 text-sm">
+      <div className="min-h-screen flex items-center justify-center text-white/60 text-sm">
         Memverifikasi sesi panitia...
       </div>
     );
@@ -42,73 +42,78 @@ export default function AdminLayout() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
-      <aside className="w-full lg:w-64 bg-slate-950/90 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col shrink-0">
-        <div className="p-4 border-b border-slate-800 flex items-center justify-between lg:block">
-          <Link to="/admin" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-rose-600 flex items-center justify-center">
-              <Trophy className="w-5 h-5 text-slate-950" />
-            </div>
-            <div>
-              <div className="font-condensed text-xl font-extrabold text-white leading-none">
-                MSA PORTAL ADMIN
+    <div className="min-h-screen flex flex-col">
+      <div className="msa-stripe-bar" />
+      <div className="flex-1 flex flex-col lg:flex-row">
+        <aside className="w-full lg:w-64 bg-[#0D0818] border-b lg:border-b-0 lg:border-r border-[#F7A600]/25 flex flex-col shrink-0">
+          <div className="msa-white-ribbon px-4 py-3 flex items-center justify-between">
+            <Link to="/admin" className="flex items-center gap-2.5">
+              <div className="w-8 h-8 bg-[#6C0E67] flex items-center justify-center">
+                <Trophy className="w-4 h-4 text-[#FFD447]" />
               </div>
-              <div className="text-[11px] text-amber-300 font-mono">v{version}</div>
-            </div>
-          </Link>
-        </div>
-
-        <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto flex-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = item.exact
-              ? location.pathname === item.to || location.pathname.startsWith('/admin/tournaments')
-              : location.pathname.startsWith(item.to);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
-                  active
-                    ? 'bg-indigo-600 text-white shadow'
-                    : 'text-slate-400 hover:bg-slate-900 hover:text-white'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="p-3 border-t border-slate-800 space-y-2">
-          <div className="px-2">
-            <div className="text-xs font-bold text-white truncate">{user?.name}</div>
-            <div className="text-[11px] text-slate-400 truncate">
-              {user?.email} • <span className="uppercase text-amber-300">{user?.role}</span>
-            </div>
-          </div>
-          <div className="flex gap-2">
-            <Link
-              to="/"
-              className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold text-slate-300"
-            >
-              <ExternalLink className="w-3.5 h-3.5" /> Publik
+              <div>
+                <div className="font-condensed text-2xl font-black text-[#143536] leading-none uppercase">
+                  MSA CONTROL DESK
+                </div>
+                <div className="text-[10px] font-mono font-extrabold text-[#6C0E67]">
+                  PORTAL v{version}
+                </div>
+              </div>
             </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-semibold text-rose-300"
-            >
-              <LogOut className="w-3.5 h-3.5" /> Keluar
-            </button>
           </div>
-        </div>
-      </aside>
 
-      <main className="flex-1 p-4 sm:p-6 overflow-x-hidden">
-        <Outlet context={{ user }} />
-      </main>
+          <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto flex-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = item.exact
+                ? location.pathname === item.to || location.pathname.startsWith('/admin/tournaments')
+                : location.pathname.startsWith(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`inline-flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wider whitespace-nowrap transition border-l-[3px] ${
+                    active
+                      ? 'bg-[#6C0E67]/60 border-[#F7A600] text-[#FFD447]'
+                      : 'border-transparent text-white/60 hover:bg-white/[0.05] hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="p-3.5 border-t border-white/10 bg-[#090612] space-y-2.5">
+            <div>
+              <div className="text-xs font-bold text-white truncate">{user?.name}</div>
+              <div className="text-[11px] text-white/50 truncate">
+                {user?.email} • <span className="uppercase text-[#FFD447] font-bold">{user?.role}</span>
+              </div>
+            </div>
+            <div className="flex gap-2">
+              <Link
+                to="/"
+                className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] uppercase msa-btn-ghost"
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> Publik
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 text-[11px] font-extrabold uppercase bg-[#E5137E]/20 hover:bg-[#E5137E]/35 border border-[#E5137E]/40 text-pink-200"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Keluar
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <main className="flex-1 p-4 sm:p-6 overflow-x-hidden">
+          <Outlet context={{ user }} />
+        </main>
+      </div>
     </div>
   );
 }

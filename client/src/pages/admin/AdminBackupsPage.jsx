@@ -44,7 +44,7 @@ export default function AdminBackupsPage() {
       const res = await apiFetch('/api/admin/backups');
       setLogs(res.logs || []);
       setOauthRedirectUri(res.oauthRedirectUri || '');
-      setSettings((prev) => ({
+      setSettings(() => ({
         ...res.settings,
         gdrive: {
           ...res.settings.gdrive,
@@ -179,13 +179,13 @@ export default function AdminBackupsPage() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <h1 className="font-condensed text-3xl font-extrabold text-white">
-            SISTEM BACKUP & GOOGLE DRIVE
+          <h1 className="font-condensed text-4xl font-black uppercase text-white leading-none">
+            BACKUP & GOOGLE DRIVE
           </h1>
-          <p className="text-xs text-slate-400">
-            Arsip portabel <code>.zip</code> berisi seluruh tabel PostgreSQL (lintas versi PG 10–19+) + media upload logo & foto pemain.
+          <p className="text-xs text-white/55 mt-1">
+            Arsip portabel <code>.zip</code> (seluruh tabel PostgreSQL PG 10–19+ + folder media upload + SHA-256).
           </p>
         </div>
 
@@ -194,15 +194,15 @@ export default function AdminBackupsPage() {
             type="button"
             disabled={busy}
             onClick={() => handleRunBackup(false)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase msa-btn-ghost"
           >
-            <HardDrive className="w-4 h-4 text-indigo-400" /> Backup Lokal Sekarang
+            <HardDrive className="w-4 h-4 text-[#F7A600]" /> Backup Lokal
           </button>
           <button
             type="button"
             disabled={busy}
             onClick={() => handleRunBackup(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase msa-btn-gold msa-cut-sm"
           >
             <CloudUpload className="w-4 h-4" /> Backup + Google Drive
           </button>
@@ -210,29 +210,24 @@ export default function AdminBackupsPage() {
       </div>
 
       {message && (
-        <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200 flex items-center gap-2">
+        <div className="border border-emerald-500/45 bg-emerald-500/15 px-4 py-3 text-xs text-emerald-200 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" /> {message}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-200 flex items-center gap-2">
+        <div className="border border-[#E5137E] bg-[#E5137E]/15 px-4 py-3 text-xs text-pink-200 flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
         </div>
       )}
 
-      {/* Settings Form (Superadmin) */}
       {isSuper && (
-        <form
-          onSubmit={handleSaveSettings}
-          className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-5"
-        >
+        <form onSubmit={handleSaveSettings} className="msa-panel p-5 space-y-5 msa-cut-sm">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Auto Schedule */}
             <div className="space-y-3">
-              <h2 className="text-sm font-bold text-amber-300 uppercase tracking-wider">
-                Jadwal Auto-Backup & Retensi Lokal
+              <h2 className="font-condensed text-2xl font-black uppercase text-[#FFD447]">
+                JADWAL AUTO-BACKUP & RESTORE
               </h2>
-              <label className="flex items-center gap-2 text-xs cursor-pointer">
+              <label className="flex items-center gap-2 text-xs cursor-pointer text-white/80">
                 <input
                   type="checkbox"
                   checked={settings.autoEnabled}
@@ -242,92 +237,88 @@ export default function AdminBackupsPage() {
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Interval (Jam)</label>
+                  <label className="block text-[11px] uppercase text-white/55 mb-1">Interval (Jam)</label>
                   <input
                     type="number"
                     min={1}
                     max={720}
                     value={settings.intervalHours}
                     onChange={(e) => setSettings({ ...settings, intervalHours: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                    className="w-full px-3 py-2 text-sm msa-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Simpan Maks. File Lokal</label>
+                  <label className="block text-[11px] uppercase text-white/55 mb-1">Maks. File Lokal</label>
                   <input
                     type="number"
                     min={1}
                     max={200}
                     value={settings.keepLocal}
                     onChange={(e) => setSettings({ ...settings, keepLocal: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                    className="w-full px-3 py-2 text-sm msa-input"
                   />
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-800">
-                <h3 className="text-xs font-bold text-rose-300 uppercase mb-2">
-                  Restore Database & Media dari File .zip
-                </h3>
-                <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-200 cursor-pointer">
-                  <RotateCcw className="w-4 h-4" /> Pilih File Backup (.zip) untuk Restore
+              <div className="pt-3 border-t border-white/10">
+                <div className="text-[11px] font-bold uppercase text-[#F472B6] mb-2">
+                  Restore Database & Media (.zip)
+                </div>
+                <label className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase msa-btn-magenta cursor-pointer">
+                  <RotateCcw className="w-4 h-4" /> Pilih File .zip untuk Restore
                   <input type="file" accept=".zip" onChange={handleRestore} className="hidden" />
                 </label>
               </div>
             </div>
 
-            {/* Google Drive Config */}
             <div className="space-y-3">
-              <h2 className="text-sm font-bold text-indigo-300 uppercase tracking-wider">
-                Integrasi Google Drive (API v3)
+              <h2 className="font-condensed text-2xl font-black uppercase text-white">
+                INTEGRASI GOOGLE DRIVE (API v3)
               </h2>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Metode Autentikasi</label>
+                  <label className="block text-[11px] uppercase text-white/55 mb-1">Metode Auth</label>
                   <select
                     value={settings.gdrive.mode}
                     onChange={(e) =>
                       setSettings({ ...settings, gdrive: { ...settings.gdrive, mode: e.target.value } })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                    className="w-full px-3 py-2 text-xs msa-input"
                   >
                     <option value="none">Nonaktif (Lokal saja)</option>
                     <option value="oauth2">OAuth2 (Akun Google Pribadi)</option>
-                    <option value="service_account">Service Account (Shared Drive / Workspace)</option>
+                    <option value="service_account">Service Account (Shared Drive)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Google Drive Folder ID</label>
+                  <label className="block text-[11px] uppercase text-white/55 mb-1">Folder ID Drive</label>
                   <input
                     value={settings.gdrive.folderId}
                     onChange={(e) =>
                       setSettings({ ...settings, gdrive: { ...settings.gdrive, folderId: e.target.value } })
                     }
-                    placeholder="Contoh: 1AbCdEfGhIjKlMnOp..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white"
+                    placeholder="1AbCdEfGh..."
+                    className="w-full px-3 py-2 text-xs msa-input"
                   />
                 </div>
               </div>
 
               {settings.gdrive.mode === 'oauth2' && (
-                <div className="space-y-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                  <div className="text-[11px] text-slate-400">
-                    Authorized Redirect URI (salin ke Google Cloud Console):
-                    <code className="block mt-1 p-1.5 rounded bg-slate-900 text-amber-300 break-all">
+                <div className="space-y-2.5 p-3 bg-[#0B0714] border border-white/10">
+                  <div className="text-[11px] text-white/60">
+                    Authorized Redirect URI:
+                    <code className="block mt-1 p-1.5 bg-black/50 text-[#FFD447] break-all">
                       {oauthRedirectUri}
                     </code>
                   </div>
                   <input
                     value={settings.gdrive.oauthClientId}
                     onChange={(e) =>
-                      setSettings({
-                        ...settings,
-                        gdrive: { ...settings.gdrive, oauthClientId: e.target.value }
-                      })
+                      setSettings({ ...settings, gdrive: { ...settings.gdrive, oauthClientId: e.target.value } })
                     }
                     placeholder="Google OAuth Client ID"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
+                    className="w-full px-3 py-2 text-xs msa-input"
                   />
                   <input
                     type="password"
@@ -343,33 +334,29 @@ export default function AdminBackupsPage() {
                         ? 'Client Secret tersimpan (kosongkan jika tidak diubah)'
                         : 'Google OAuth Client Secret'
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white"
+                    className="w-full px-3 py-2 text-xs msa-input"
                   />
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <button
                       type="button"
                       onClick={handleConnectOAuth}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase msa-btn-magenta"
                     >
                       <Link2 className="w-3.5 h-3.5" />
-                      {settings.gdrive.hasOauthRefreshToken
-                        ? 'Hubungkan Ulang Google Drive'
-                        : 'Hubungkan Google Drive'}
+                      {settings.gdrive.hasOauthRefreshToken ? 'Hubungkan Ulang' : 'Hubungkan Google Drive'}
                     </button>
                     {settings.gdrive.hasOauthRefreshToken && (
-                      <span className="text-[11px] text-emerald-400 font-semibold">
-                        ✓ Refresh Token Terhubung
-                      </span>
+                      <span className="text-[11px] text-emerald-400 font-bold">✓ Refresh Token Aktif</span>
                     )}
                   </div>
                 </div>
               )}
 
               {settings.gdrive.mode === 'service_account' && (
-                <div className="space-y-2 p-3 rounded-xl bg-slate-950/70 border border-slate-800">
+                <div className="space-y-2 p-3 bg-[#0B0714] border border-white/10">
                   {settings.gdrive.serviceAccountEmail && (
                     <div className="text-[11px] text-emerald-400">
-                      ✓ Aktif: <code>{settings.gdrive.serviceAccountEmail}</code> (pastikan Folder ID di-share sebagai Editor ke email ini)
+                      ✓ Aktif: <code>{settings.gdrive.serviceAccountEmail}</code>
                     </div>
                   )}
                   <textarea
@@ -383,20 +370,16 @@ export default function AdminBackupsPage() {
                     }
                     placeholder={
                       settings.gdrive.hasServiceAccount
-                        ? 'Service Account JSON tersimpan terenkripsi (paste baru jika ingin mengganti)'
-                        : 'Paste isi file JSON Service Account Google Cloud di sini...'
+                        ? 'Service Account JSON tersimpan terenkripsi'
+                        : 'Paste isi file JSON Service Account Google Cloud...'
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-white"
+                    className="w-full px-3 py-2 text-xs font-mono msa-input"
                   />
                 </div>
               )}
 
               <div className="flex flex-wrap gap-2">
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white"
-                >
+                <button type="submit" disabled={busy} className="inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase msa-btn-gold">
                   <Save className="w-3.5 h-3.5" /> Simpan Pengaturan
                 </button>
                 {settings.gdrive.mode !== 'none' && (
@@ -404,9 +387,9 @@ export default function AdminBackupsPage() {
                     type="button"
                     disabled={busy}
                     onClick={handleTestGdrive}
-                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200"
+                    className="px-3.5 py-2 text-xs uppercase msa-btn-ghost"
                   >
-                    Test Koneksi Google Drive
+                    Test Koneksi Drive
                   </button>
                 )}
               </div>
@@ -415,14 +398,13 @@ export default function AdminBackupsPage() {
         </form>
       )}
 
-      {/* History Table */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-800 bg-slate-950/80 font-bold text-sm text-white">
-          Riwayat Backup ({logs.length})
+      <div className="msa-panel overflow-hidden msa-cut-sm">
+        <div className="px-4 py-2.5 bg-[#6C0E67] border-b-2 border-[#F7A600] font-condensed text-xl font-black uppercase text-white">
+          RIWAYAT BACKUP ({logs.length})
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="text-[11px] uppercase text-slate-400 bg-slate-950/50 border-b border-slate-800">
+            <thead className="text-[10px] uppercase tracking-wider text-white/55 bg-[#0B0714] border-b border-white/10">
               <tr>
                 <th className="py-2.5 px-3 text-left">File Backup</th>
                 <th className="py-2.5 px-3 text-left">Tujuan</th>
@@ -432,41 +414,41 @@ export default function AdminBackupsPage() {
                 <th className="py-2.5 px-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-white/10">
               {logs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-500">
+                  <td colSpan={6} className="py-8 text-center text-white/45">
                     Belum ada riwayat backup.
                   </td>
                 </tr>
               ) : (
                 logs.map((b) => (
-                  <tr key={b.id} className="hover:bg-slate-800/40">
+                  <tr key={b.id} className="hover:bg-white/[0.03]">
                     <td className="py-2.5 px-3">
                       <div className="font-mono text-white font-semibold">{b.filename}</div>
-                      <div className="text-[10px] text-slate-500 font-mono">
-                        SHA256: {(b.sha256 || '').slice(0, 16)}... • oleh {b.created_by}
+                      <div className="text-[10px] text-white/45 font-mono">
+                        SHA256: {(b.sha256 || '').slice(0, 16)}... • {b.created_by}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 uppercase font-bold text-indigo-300">{b.storage_type}</td>
-                    <td className="py-2.5 px-3 text-slate-300">{formatBytes(b.size_bytes)}</td>
+                    <td className="py-2.5 px-3 uppercase font-bold text-[#FFD447]">{b.storage_type}</td>
+                    <td className="py-2.5 px-3 text-white/75">{formatBytes(b.size_bytes)}</td>
                     <td className="py-2.5 px-3">
                       <span
-                        className={`px-2 py-0.5 rounded-full font-bold ${
+                        className={`px-2 py-0.5 font-bold uppercase ${
                           b.status === 'success'
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : b.status === 'partial'
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-rose-500/20 text-rose-300'
+                            ? 'bg-[#F7A600]/20 text-[#FFD447]'
+                            : 'bg-[#E5137E]/20 text-pink-200'
                         }`}
                       >
                         {b.status}
                       </span>
                       {b.error_message && (
-                        <div className="text-[10px] text-amber-300 mt-1 max-w-xs">{b.error_message}</div>
+                        <div className="text-[10px] text-[#FFD447] mt-1 max-w-xs">{b.error_message}</div>
                       )}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-400">
+                    <td className="py-2.5 px-3 text-white/55">
                       {new Date(b.created_at).toLocaleString('id-ID')}
                     </td>
                     <td className="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
@@ -475,7 +457,7 @@ export default function AdminBackupsPage() {
                           href={b.gdrive_web_link}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600/30 text-indigo-200 hover:bg-indigo-600/50"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#6C0E67] text-[#FFD447] font-bold"
                         >
                           <ExternalLink className="w-3 h-3" /> Drive
                         </a>
@@ -484,7 +466,7 @@ export default function AdminBackupsPage() {
                         <>
                           <a
                             href={`/api/admin/backups/${encodeURIComponent(b.filename)}/download`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 msa-btn-ghost"
                           >
                             <Download className="w-3 h-3" /> Unduh
                           </a>
@@ -492,7 +474,7 @@ export default function AdminBackupsPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteLocal(b.filename)}
-                              className="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/15 align-middle"
+                              className="p-1.5 text-[#F472B6] hover:bg-[#E5137E]/20 align-middle"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

@@ -16,97 +16,105 @@ export default function RosterGrid({ teams }) {
   }, [teams, queryText]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="relative max-w-md">
-        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-[#F7A600] absolute left-3 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={queryText}
           onChange={(e) => setQueryText(e.target.value)}
-          placeholder="Cari nama sekolah, tim, atau nickname pemain..."
-          className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          placeholder="Cari nama sekolah, skuad, atau IGN pemain..."
+          className="w-full pl-10 pr-3 py-2.5 text-sm msa-input"
         />
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-400">
+        <div className="msa-panel p-8 text-center text-white/50 text-sm">
           Tidak ada tim ditemukan.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {filtered.map((team) => {
-            const starters = (team.players || []).filter((p) => p.is_starter).slice(0, 5);
+            const starters = Array.from({ length: 5 }, (_, idx) => {
+              const list = (team.players || []).filter((p) => p.is_starter);
+              return list[idx] || null;
+            });
+            const hasAnyStarter = (team.players || []).some((p) => p.is_starter);
             const subs = (team.players || []).filter((p) => !p.is_starter);
+
             return (
-              <div
-                key={team.id}
-                className="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden flex flex-col"
-              >
-                <div className="p-4 bg-slate-950/80 border-b border-slate-800 flex items-center gap-3">
-                  {team.logo_url ? (
-                    <img
-                      src={team.logo_url}
-                      alt={team.name}
-                      className="w-12 h-12 rounded-xl object-contain bg-slate-900 p-1 shrink-0"
-                    />
-                  ) : (
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-white shrink-0"
-                      style={{ backgroundColor: team.color || '#334155' }}
-                    >
-                      {team.short_name}
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4 className="font-condensed text-2xl font-extrabold text-white leading-tight truncate">
-                        {team.name}
-                      </h4>
-                      {team.squad_label && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 border border-indigo-400/30">
-                          TIM {team.squad_label}
+              <div key={team.id} className="msa-panel overflow-hidden flex flex-col msa-cut-sm">
+                {/* Signature Broadcast White Ribbon Top Header */}
+                <div className="msa-white-ribbon px-4 py-2.5 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-10 h-10 bg-[#140D24] border-2 border-[#F7A600] flex items-center justify-center overflow-hidden shrink-0">
+                      {team.logo_url ? (
+                        <img src={team.logo_url} alt={team.name} className="w-full h-full object-contain p-1" />
+                      ) : (
+                        <span className="font-condensed text-lg font-black text-[#FFD447]">
+                          {team.short_name}
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
-                      <span className="inline-flex items-center gap-1 text-emerald-400">
-                        <ShieldCheck className="w-3.5 h-3.5" /> Resmi
-                      </span>
-                      {team.group_name && <span>• Grup {team.group_name}</span>}
-                      <span>• Seed #{team.seed_order}</span>
+                    <div className="min-w-0">
+                      <h4 className="font-condensed text-2xl font-black text-[#0F5A02] uppercase leading-none truncate">
+                        {team.name}
+                      </h4>
+                      <div className="flex items-center gap-2 text-[10px] font-bold text-[#143536]/75 mt-0.5 uppercase">
+                        <span className="inline-flex items-center gap-0.5 text-[#0F5A02]">
+                          <ShieldCheck className="w-3 h-3" /> RESMI
+                        </span>
+                        {team.group_name && <span>• GRUP {team.group_name}</span>}
+                        <span>• SEED #{team.seed_order}</span>
+                      </div>
                     </div>
                   </div>
+                  {team.squad_label && (
+                    <span className="px-2 py-0.5 bg-[#6C0E67] text-[#FFD447] font-condensed text-sm font-black uppercase shrink-0">
+                      TIM {team.squad_label}
+                    </span>
+                  )}
                 </div>
 
-                <div className="p-3.5 space-y-2 flex-1">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Roster Inti (5v5)
-                  </div>
-                  {starters.length === 0 ? (
-                    <div className="text-xs text-slate-500 italic py-2">Roster belum diisi.</div>
+                {/* 5v5 Warm Gold Player Cards (Signature MSA Roster Graphic) */}
+                <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
+                  {!hasAnyStarter ? (
+                    <div className="text-xs text-white/40 italic py-6 text-center bg-[#0B0714] border border-white/10">
+                      Line-up 5 pemain inti belum dilengkapi panitia.
+                    </div>
                   ) : (
                     <div className="grid grid-cols-5 gap-1.5">
                       {starters.map((p, idx) => (
                         <div
-                          key={p.id || idx}
-                          className="rounded-lg bg-slate-950/80 border border-slate-800 overflow-hidden text-center"
+                          key={p?.id || idx}
+                          className="bg-[#0B0714] border border-[#F7A600]/30 overflow-hidden"
                         >
-                          <div className="aspect-[3/4] bg-slate-800/80 flex items-center justify-center overflow-hidden">
-                            {p.photo_url ? (
+                          <div className="aspect-[3/4] msa-player-gold-bg flex items-end justify-center overflow-hidden relative">
+                            {p?.photo_url ? (
                               <img
                                 src={p.photo_url}
                                 alt={p.in_game_name}
                                 className="w-full h-full object-cover object-top"
                               />
                             ) : (
-                              <Users className="w-5 h-5 text-slate-600" />
+                              <Users className="w-5 h-5 text-[#120B20]/40 mb-3" />
+                            )}
+                            {p?.is_captain && (
+                              <span className="absolute top-0.5 left-0.5 px-1 bg-[#E5137E] text-white text-[8px] font-black">
+                                C
+                              </span>
                             )}
                           </div>
-                          <div className="p-1">
-                            <div className="text-[11px] font-bold text-white truncate" title={p.in_game_name}>
-                              {p.in_game_name}
+                          <div className="px-1 py-1 text-center bg-[#140D24] border-t border-[#F7A600]/40">
+                            <div
+                              className="font-condensed text-sm font-black text-white uppercase truncate leading-none"
+                              title={p?.in_game_name || ''}
+                            >
+                              {p ? p.in_game_name : `P${idx + 1}`}
                             </div>
-                            <div className="text-[9px] text-amber-300/90 truncate">{p.role || `P${idx + 1}`}</div>
+                            <div className="text-[9px] font-bold text-[#FFD447] uppercase truncate">
+                              {p?.role || '—'}
+                            </div>
                           </div>
                         </div>
                       ))}
@@ -114,20 +122,18 @@ export default function RosterGrid({ teams }) {
                   )}
 
                   {subs.length > 0 && (
-                    <div className="pt-2 border-t border-slate-800/80">
-                      <div className="text-[10px] font-bold uppercase text-slate-500 mb-1">
-                        Cadangan / Coach
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {subs.map((s) => (
-                          <span
-                            key={s.id}
-                            className="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300"
-                          >
-                            {s.in_game_name} {s.role ? `(${s.role})` : ''}
-                          </span>
-                        ))}
-                      </div>
+                    <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-white/45 mr-1">
+                        SUB / COACH:
+                      </span>
+                      {subs.map((s) => (
+                        <span
+                          key={s.id}
+                          className="text-[11px] px-2 py-0.5 bg-[#0B0714] border border-white/10 text-white/80 font-semibold"
+                        >
+                          {s.in_game_name} {s.role ? `(${s.role})` : ''}
+                        </span>
+                      ))}
                     </div>
                   )}
                 </div>
