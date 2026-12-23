@@ -97,25 +97,25 @@ export default function PublicTournamentPage() {
   };
 
   const handleShareWhatsapp = () => {
-    const text = `Pantau Bagan, Jadwal & Roster Resmi *${data?.tournament?.name || 'Turnamen'}* secara realtime di:\n${shareUrl}`;
+    const text = `Pantau bagan, jadwal & roster *${data?.tournament?.name || 'Turnamen'}* secara realtime:\n${shareUrl}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-white/60 text-sm">
-        Memuat arena turnamen...
+      <div className="min-h-screen flex items-center justify-center text-slate-400 text-xs font-mono">
+        Memuat turnamen...
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-        <Trophy className="w-12 h-12 text-[#F7A600]/60 mb-3" />
-        <h2 className="font-condensed text-3xl font-black uppercase text-white">Turnamen Tidak Ditemukan</h2>
-        <p className="text-sm text-white/55 mt-1">{error}</p>
-        <Link to="/" className="mt-4 px-5 py-2.5 text-xs uppercase msa-btn-gold msa-cut-sm">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center gap-2">
+        <Trophy className="w-10 h-10 text-amber-400/70" />
+        <h2 className="text-lg font-bold text-slate-100">Turnamen tidak ditemukan</h2>
+        <p className="text-xs text-slate-400">{error}</p>
+        <Link to="/" className="mt-2 px-4 py-2 text-xs msa-btn-gold">
           Kembali ke Beranda
         </Link>
       </div>
@@ -127,97 +127,99 @@ export default function PublicTournamentPage() {
   const liveCount = visibleMatches.filter((m) => m.status === 'live').length;
 
   const tabs = [
-    { id: 'bracket', label: 'BAGAN', icon: GitFork },
-    ...(hasGroups ? [{ id: 'standings', label: 'KLASEMEN', icon: Table2 }] : []),
-    { id: 'schedule', label: `JADWAL & HASIL (${visibleMatches.length})`, icon: Calendar },
-    { id: 'teams', label: `TIM & ROSTER 5v5 (${teams.length})`, icon: Users },
-    ...(tournament.rules_markdown ? [{ id: 'rules', label: 'ATURAN', icon: FileText }] : [])
+    { id: 'bracket', label: 'Bagan', icon: GitFork },
+    ...(hasGroups ? [{ id: 'standings', label: 'Klasemen', icon: Table2 }] : []),
+    { id: 'schedule', label: 'Jadwal & Hasil', count: visibleMatches.length, icon: Calendar },
+    { id: 'teams', label: 'Tim & Roster', count: teams.length, icon: Users },
+    ...(tournament.rules_markdown ? [{ id: 'rules', label: 'Aturan', icon: FileText }] : [])
   ];
 
   return (
     <div className="min-h-screen flex flex-col">
       <div className="msa-stripe-bar" />
 
-      {/* Broadcast Tournament Header */}
-      <header className="border-b border-[#F7A600]/35 bg-[#0D0818]/95 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+      {/* Compact Sticky Tournament Header + Inline Tab Bar */}
+      <header className="border-b border-slate-800/90 bg-[#080b11]/92 backdrop-blur sticky top-0 z-30">
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
             <Link
               to="/"
-              className="no-print p-2 msa-btn-ghost shrink-0"
+              className="no-print p-1.5 msa-btn-ghost shrink-0"
               title="Daftar Turnamen"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <div className="w-11 h-11 bg-[#140D24] border-2 border-[#F7A600] flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-8 h-8 rounded-md bg-slate-900 border border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
               {tournament.logo_url ? (
-                <img src={tournament.logo_url} alt={tournament.name} className="w-full h-full object-contain p-1" />
+                <img src={tournament.logo_url} alt={tournament.name} className="w-full h-full object-contain p-0.5" />
               ) : (
-                <Trophy className="w-5 h-5 text-[#FFD447]" />
+                <Trophy className="w-4 h-4 text-amber-400" />
               )}
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="font-condensed text-3xl sm:text-4xl font-black uppercase tracking-wide text-white truncate leading-none">
+              <div className="flex items-center gap-2">
+                <h1 className="font-condensed text-2xl font-black uppercase tracking-wide text-white truncate leading-none">
                   {tournament.name}
                 </h1>
                 <span
-                  className={`no-print inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 shrink-0 ${
+                  className={`no-print hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded border shrink-0 ${
                     liveCount > 0
-                      ? 'bg-[#E5137E] text-white'
+                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
                       : sseConnected
-                      ? 'bg-[#0F5A02] text-[#86EFAC] border border-emerald-400/40'
-                      : 'bg-white/10 text-white/50'
+                      ? 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30'
+                      : 'bg-slate-800 text-slate-400 border-slate-700'
                   }`}
                 >
-                  <Radio className={`w-3 h-3 ${sseConnected ? 'animate-pulse' : ''}`} />
-                  {liveCount > 0 ? `${liveCount} LIVE` : sseConnected ? 'REALTIME' : 'OFFLINE'}
+                  <Radio className={`w-2.5 h-2.5 ${sseConnected ? 'animate-pulse' : ''}`} />
+                  {liveCount > 0 ? `${liveCount} Live` : sseConnected ? 'Realtime' : 'Offline'}
                 </span>
               </div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FFD447]/80 truncate mt-0.5">
+              <p className="text-[10.5px] text-slate-400 truncate leading-none mt-0.5">
                 {tournament.subtitle || tournament.game_name}
               </p>
             </div>
           </div>
 
-          <div className="no-print flex flex-wrap items-center gap-2">
+          <div className="no-print flex items-center gap-1.5 shrink-0">
             {tournament.registration_open && (
               <Link
                 to={`/t/${tournament.slug}/register`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase msa-btn-gold msa-cut-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs msa-btn-gold"
               >
-                <UserPlus className="w-3.5 h-3.5" /> Daftar Tim
+                <UserPlus className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Daftar Tim</span>
               </Link>
             )}
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs uppercase msa-btn-ghost"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs msa-btn-ghost"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[#F7A600]" />}
-              {copied ? 'Tersalin' : 'Salin Link'}
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
+              <span className="hidden md:inline">{copied ? 'Tersalin' : 'Salin Link'}</span>
             </button>
             <button
               type="button"
               onClick={handleShareWhatsapp}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold uppercase bg-[#0F5A02] hover:bg-emerald-700 border border-emerald-400/40 text-white"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/35 text-emerald-200 transition"
             >
-              <Share2 className="w-3.5 h-3.5" /> Share WA
+              <Share2 className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">Share WA</span>
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="hidden sm:inline-flex items-center p-2 msa-btn-ghost"
+              className="hidden sm:inline-flex items-center p-1.5 msa-btn-ghost"
               title="Cetak / Simpan PDF"
             >
-              <Printer className="w-4 h-4" />
+              <Printer className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Sharp Broadcast Navigation Tabs */}
-        <div className="no-print bg-[#140D24] border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto">
+        {/* Sleek Sub-navigation Tabs */}
+        <div className="no-print bg-[#0b0f17] border-t border-slate-800/70">
+          <div className="max-w-[1680px] mx-auto px-4 sm:px-6 flex gap-0.5 overflow-x-auto">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -226,14 +228,19 @@ export default function PublicTournamentPage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-3 font-condensed text-lg font-black uppercase tracking-wider border-b-[3px] whitespace-nowrap transition ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border-b-2 whitespace-nowrap transition ${
                     active
-                      ? 'border-[#F7A600] text-[#FFD447] bg-[#6C0E67]/35'
-                      : 'border-transparent text-white/55 hover:text-white hover:bg-white/[0.04]'
+                      ? 'border-amber-400 text-amber-300 bg-amber-400/[0.06]'
+                      : 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800/40'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
-                  {tab.label}
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{tab.label}</span>
+                  {typeof tab.count === 'number' && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300">
+                      {tab.count}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -241,11 +248,11 @@ export default function PublicTournamentPage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+      <main className="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-4">
         <PodiumBanner podium={podium} hasThirdPlace={tournament.has_third_place} />
 
         {activeTab === 'bracket' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {hasGroups && !matches.some((m) => m.stage_type !== 'group') ? (
               <StandingsTable standings={standings} advancePerGroup={tournament.advance_per_group} />
             ) : (
@@ -264,12 +271,12 @@ export default function PublicTournamentPage() {
         )}
 
         {activeTab === 'schedule' && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex bg-[#0B0714] p-0.5 border border-white/10">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex rounded-lg bg-slate-950 p-0.5 border border-slate-800">
                 {[
                   { id: 'all', label: 'Semua' },
-                  { id: 'live', label: 'LIVE' },
+                  { id: 'live', label: 'Live' },
                   { id: 'scheduled', label: 'Akan Datang' },
                   { id: 'finished', label: 'Selesai' }
                 ].map((f) => (
@@ -277,10 +284,10 @@ export default function PublicTournamentPage() {
                     key={f.id}
                     type="button"
                     onClick={() => setScheduleFilter(f.id)}
-                    className={`px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider transition ${
+                    className={`px-3 py-1 rounded-md text-xs font-semibold transition ${
                       scheduleFilter === f.id
-                        ? 'bg-[#6C0E67] text-[#FFD447]'
-                        : 'text-white/55 hover:text-white'
+                        ? 'bg-slate-800 text-amber-300'
+                        : 'text-slate-400 hover:text-slate-100'
                     }`}
                   >
                     {f.label}
@@ -288,23 +295,23 @@ export default function PublicTournamentPage() {
                 ))}
               </div>
               <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-[#F7A600] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={scheduleSearch}
                   onChange={(e) => setScheduleSearch(e.target.value)}
-                  placeholder="Cari sekolah, babak, kode match..."
-                  className="w-full pl-9 pr-3 py-2 text-xs msa-input"
+                  placeholder="Cari sekolah, babak, kode..."
+                  className="w-full pl-8 pr-3 py-1.5 text-xs msa-input"
                 />
               </div>
             </div>
 
             {filteredSchedule.length === 0 ? (
-              <div className="msa-panel p-8 text-center text-white/50 text-sm">
+              <div className="msa-panel p-8 text-center text-slate-400 text-xs">
                 Belum ada pertandingan pada filter ini.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
                 {filteredSchedule.map((m) => {
                   const tA = m.team_a_id ? teamsById.get(m.team_a_id) : null;
                   const tB = m.team_b_id ? teamsById.get(m.team_b_id) : null;
@@ -314,53 +321,42 @@ export default function PublicTournamentPage() {
                     <div
                       key={m.id}
                       onClick={() => setSelectedMatch(m)}
-                      className={`msa-panel cursor-pointer transition overflow-hidden msa-cut-sm ${
+                      className={`msa-panel cursor-pointer transition overflow-hidden ${
                         isLive
-                          ? 'border-[#E5137E] shadow-[0_0_24px_rgba(229,19,126,0.3)]'
-                          : 'hover:border-[#F7A600]/75'
+                          ? 'border-rose-500/65 shadow-[0_0_20px_rgba(244,63,94,0.18)]'
+                          : 'hover:border-slate-600'
                       }`}
                     >
                       <div
-                        className={`px-3.5 py-1.5 flex items-center justify-between text-[11px] font-bold ${
-                          isLive ? 'bg-[#E5137E] text-white' : 'bg-[#0B0714] text-white/65 border-b border-white/10'
+                        className={`px-3 py-1.5 flex items-center justify-between text-[10px] font-mono ${
+                          isLive
+                            ? 'bg-rose-500/20 text-rose-200 border-b border-rose-500/35'
+                            : 'bg-slate-950/60 text-slate-400 border-b border-slate-800/80'
                         }`}
                       >
-                        <span className="font-mono">
-                          <span className={isLive ? 'text-white' : 'text-[#F7A600]'}>{m.match_code}</span> //{' '}
-                          {m.round_label} // BO{m.best_of}
+                        <span>
+                          <b className={isLive ? 'text-rose-300' : 'text-amber-300'}>{m.match_code}</b> • {m.round_label} • BO{m.best_of}
                         </span>
                         {isLive ? (
-                          <span className="font-black uppercase tracking-wider animate-pulse">ON AIR</span>
+                          <span className="font-bold uppercase animate-pulse">Live</span>
                         ) : (
-                          <span>
-                            HARI {m.day_number} • {formatSchedule(m.scheduled_at)}
-                          </span>
+                          <span>H{m.day_number} • {formatSchedule(m.scheduled_at)}</span>
                         )}
                       </div>
 
-                      <div className="p-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                      <div className="px-3 py-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
                         <div className="text-right min-w-0">
-                          <div
-                            className={`font-condensed text-2xl font-black uppercase truncate ${
-                              isDone && m.winner_team_id === m.team_a_id ? 'text-[#FFD447]' : 'text-white'
-                            }`}
-                          >
+                          <div className={`text-xs font-bold truncate ${isDone && m.winner_team_id === m.team_a_id ? 'text-amber-300' : 'text-slate-100'}`}>
                             {tA ? tA.name : m.team_a_placeholder || 'TBD'}
                           </div>
                         </div>
 
-                        <div className="msa-skew px-3.5 py-1 bg-[#6C0E67] border-b-2 border-[#F7A600]">
-                          <span className="msa-unskew block font-condensed text-2xl font-black text-white tabular-nums leading-none">
-                            {m.score_a} - {m.score_b}
-                          </span>
+                        <div className="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-sm font-bold text-white tabular-nums">
+                          {m.score_a} – {m.score_b}
                         </div>
 
                         <div className="text-left min-w-0">
-                          <div
-                            className={`font-condensed text-2xl font-black uppercase truncate ${
-                              isDone && m.winner_team_id === m.team_b_id ? 'text-[#FFD447]' : 'text-white'
-                            }`}
-                          >
+                          <div className={`text-xs font-bold truncate ${isDone && m.winner_team_id === m.team_b_id ? 'text-amber-300' : 'text-slate-100'}`}>
                             {tB ? tB.name : m.team_b_placeholder || 'TBD'}
                           </div>
                         </div>
@@ -377,7 +373,7 @@ export default function PublicTournamentPage() {
         {activeTab === 'teams' && <RosterGrid teams={teams} />}
 
         {activeTab === 'rules' && (
-          <div className="msa-panel p-6 whitespace-pre-wrap text-sm text-white/85 leading-relaxed">
+          <div className="msa-panel p-5 whitespace-pre-wrap text-xs sm:text-sm text-slate-300 leading-relaxed">
             {tournament.rules_markdown}
           </div>
         )}

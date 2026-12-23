@@ -12,24 +12,24 @@ export default function VersionFooter() {
   }, []);
 
   return (
-    <footer className="no-print mt-14 border-t border-[#F7A600]/25 bg-[#090612]/90">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/50">
-        <div className="flex items-center gap-2.5">
-          <span className="w-2 h-2 bg-[#F7A600] inline-block" />
-          <span className="font-condensed text-base font-black uppercase tracking-wider text-white">
-            {meta?.appName || 'MSA TOURNAMENT PORTAL'}
+    <footer className="no-print mt-auto border-t border-slate-800/80 bg-[#080b11]">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <span className="font-semibold text-slate-200">
+            {meta?.appName || 'MSA Tournament Portal'}
           </span>
           {meta?.version && (
-            <span className="px-2 py-0.5 bg-[#6C0E67] text-[#FFD447] font-mono text-[10px] font-bold">
+            <span className="px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700/70 text-amber-300 font-mono text-[10px]">
               v{meta.version}
             </span>
           )}
         </div>
-        <div className="flex items-center gap-5 font-semibold uppercase tracking-wider text-[11px]">
-          <Link to="/changelog" className="hover:text-[#FFD447] transition">
-            Changelog & Roadmap
+        <div className="flex items-center gap-4 font-medium">
+          <Link to="/changelog" className="hover:text-slate-100 transition">
+            Changelog &amp; Roadmap
           </Link>
-          <Link to="/admin" className="hover:text-[#F472B6] transition">
+          <Link to="/admin" className="hover:text-amber-300 transition">
             Panel Panitia
           </Link>
         </div>

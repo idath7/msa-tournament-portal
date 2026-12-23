@@ -5,9 +5,16 @@ import { apiFetch } from '../api/client';
 import VersionFooter from '../components/VersionFooter';
 
 const FORMAT_LABELS = {
-  single_elim: 'SINGLE ELIMINATION',
-  double_elim: 'DOUBLE ELIMINATION',
-  group_playoff: 'GRUP + PLAYOFF'
+  single_elim: 'Single Elim',
+  double_elim: 'Double Elim',
+  group_playoff: 'Grup + Playoff'
+};
+
+const STATUS_STYLE = {
+  ongoing: 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30',
+  registration: 'bg-sky-500/12 text-sky-300 border-sky-500/30',
+  completed: 'bg-amber-500/12 text-amber-300 border-amber-500/30',
+  draft: 'bg-slate-800 text-slate-400 border-slate-700'
 };
 
 export default function HomePage() {
@@ -24,50 +31,39 @@ export default function HomePage() {
   const featured = tournaments.find((t) => t.status === 'ongoing') || tournaments[0] || null;
   const liveTotal = tournaments.reduce((sum, t) => sum + (Number(t.live_count) || 0), 0);
   const teamTotal = tournaments.reduce((sum, t) => sum + (Number(t.team_count) || 0), 0);
+  const matchTotal = tournaments.reduce((sum, t) => sum + (Number(t.match_count) || 0), 0);
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Top Signature Gold Racing Stripe */}
       <div className="msa-stripe-bar" />
 
-      {/* Broadcast Masthead */}
-      <header className="border-b border-[#F7A600]/30 bg-[#0D0818]/95 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3">
-            {/* Authentic MSA White + Magenta Brand Crest Block */}
-            <div className="flex items-stretch border border-[#F7A600]/70 overflow-hidden shadow-lg">
-              <div className="bg-white px-2.5 py-1 flex flex-col justify-center leading-none">
-                <span className="font-condensed text-base font-black text-[#143536] tracking-wide">
-                  MLBB
-                </span>
-                <span className="font-condensed text-[11px] font-black text-[#6C0E67] tracking-wider">
-                  MSA
-                </span>
-              </div>
-              <div className="bg-[#6C0E67] px-2.5 py-1 flex items-center">
-                <Trophy className="w-4 h-4 text-[#FFD447]" />
-              </div>
+      {/* Compact Sticky Topbar */}
+      <header className="border-b border-slate-800/90 bg-[#080b11]/90 backdrop-blur sticky top-0 z-30">
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-md bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-condensed text-lg font-black">
+              MSA
             </div>
-            <div>
-              <div className="font-condensed text-2xl sm:text-3xl font-black tracking-wider leading-none text-white uppercase">
-                SEMARAK ALIYAH <span className="text-[#FFD447]">PORTAL</span>
+            <div className="min-w-0">
+              <div className="text-sm font-extrabold tracking-tight text-slate-100 leading-none truncate">
+                MSA Tournament Portal
               </div>
-              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
-                OFFICIAL ESPORTS BRACKET & ROSTER HUB
+              <div className="text-[10px] font-mono text-slate-400 mt-0.5 truncate">
+                Bracket • Schedule • Roster 5v5
               </div>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               to="/changelog"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs msa-btn-ghost uppercase tracking-wider"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs msa-btn-ghost"
             >
-              <GitBranch className="w-3.5 h-3.5 text-[#F7A600]" /> Changelog
+              <GitBranch className="w-3.5 h-3.5 text-slate-400" /> Changelog
             </Link>
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs msa-btn-magenta uppercase tracking-wider msa-cut-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs msa-btn-gold"
             >
               <Shield className="w-3.5 h-3.5" /> Panel Panitia
             </Link>
@@ -75,213 +71,188 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8">
-        {/* Asymmetric Broadcast Stage Showcase (Zero Generic SaaS Hero) */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 border border-[#F7A600]/40 bg-[#120B21] overflow-hidden msa-cut shadow-2xl">
-          {/* Left Main Stage */}
-          <div className="lg:col-span-8 p-6 sm:p-8 relative flex flex-col justify-between bg-gradient-to-br from-[#382985]/35 via-[#140D24] to-[#0B0714]">
-            <div className="space-y-4">
+      <main className="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+        {/* Compact Featured Banner + Inline KPI Strip */}
+        <section className="msa-panel overflow-hidden">
+          <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-2 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="msa-skew inline-block bg-[#E5137E] px-3 py-0.5 border-b-2 border-[#F7A600]">
-                  <span className="msa-unskew inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-white">
+                {liveTotal > 0 ? (
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-mono font-bold uppercase">
                     <Radio className="w-3 h-3 animate-pulse" />
-                    {liveTotal > 0 ? `${liveTotal} MATCH ON AIR` : 'REALTIME BROADCAST PORTAL'}
+                    {liveTotal} Live On Air
                   </span>
-                </span>
-                <span className="text-[11px] font-mono text-[#FFD447] uppercase tracking-wider">
-                  // OFFICIAL SCHOOL TOURNAMENT
-                </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 text-[10px] font-mono font-semibold uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    Realtime Sync
+                  </span>
+                )}
+                {featured && (
+                  <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-mono uppercase">
+                    {FORMAT_LABELS[featured.format] || featured.format}
+                  </span>
+                )}
               </div>
 
               {featured ? (
                 <>
-                  <h1 className="font-condensed text-5xl sm:text-6xl font-black uppercase tracking-wide text-white leading-[0.95]">
+                  <h1 className="font-condensed text-3xl sm:text-4xl font-black uppercase tracking-wide text-white leading-none truncate">
                     {featured.name}
                   </h1>
-                  <p className="text-sm text-white/70 max-w-xl">
-                    {featured.subtitle || featured.game_name} — Pantau bagan pertandingan, klasemen grup, skor langsung dari studio OBS, serta line-up 5v5 resmi tiap sekolah.
+                  <p className="text-xs text-slate-400 max-w-2xl">
+                    {featured.subtitle || featured.game_name} — Bagan, klasemen, jadwal, skor langsung, dan line-up 5v5 dalam satu halaman.
                   </p>
-                  <div className="pt-2 flex flex-wrap gap-3">
-                    <Link
-                      to={`/t/${featured.slug}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 text-xs uppercase msa-btn-gold msa-cut-sm"
-                    >
-                      Buka Bagan & Skor Live <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    {featured.registration_open && (
-                      <Link
-                        to={`/t/${featured.slug}/register`}
-                        className="inline-flex items-center gap-2 px-5 py-3 text-xs uppercase msa-btn-magenta msa-cut-sm"
-                      >
-                        Daftar Tim Sekolah
-                      </Link>
-                    )}
-                  </div>
                 </>
               ) : (
                 <>
-                  <h1 className="font-condensed text-5xl sm:text-6xl font-black uppercase tracking-wide text-white leading-[0.95]">
-                    MLBB SEMARAK ALIYAH <span className="text-[#FFD447]">ARENA</span>
+                  <h1 className="font-condensed text-3xl sm:text-4xl font-black uppercase tracking-wide text-white leading-none">
+                    MSA Tournament Portal
                   </h1>
-                  <p className="text-sm text-white/70 max-w-xl">
-                    Portal resmi manajemen bagan, jadwal, klasemen, dan daftar pemain 5v5 yang terhubung langsung ke sistem siaran OBS studio.
+                  <p className="text-xs text-slate-400 max-w-2xl">
+                    Kelola bagan, jadwal, klasemen, dan roster 5v5 dengan sinkronisasi langsung ke studio OBS.
                   </p>
-                  <div className="pt-2">
-                    <Link
-                      to="/admin"
-                      className="inline-flex items-center gap-2 px-6 py-3 text-xs uppercase msa-btn-gold msa-cut-sm"
-                    >
-                      Buat Turnamen di Panel Panitia <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
                 </>
               )}
             </div>
 
-            <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center gap-6 text-xs text-white/60 font-mono">
-              <span>SINGLE & DOUBLE ELIM</span>
-              <span className="text-[#F7A600]">//</span>
-              <span>SPLIT KANAN–KIRI</span>
-              <span className="text-[#F7A600]">//</span>
-              <span>PODIUM JUARA 1–4</span>
-              <span className="text-[#F7A600]">//</span>
-              <span>OBS LIVE SYNC</span>
-            </div>
-          </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {/* Compact KPI Chips */}
+              <div className="flex items-stretch divide-x divide-slate-800 rounded-lg border border-slate-800 bg-slate-950/70">
+                <div className="px-3 py-1.5 text-center">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">Event</div>
+                  <div className="text-base font-bold text-slate-100 font-mono tabular-nums leading-tight">{tournaments.length}</div>
+                </div>
+                <div className="px-3 py-1.5 text-center">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">Tim</div>
+                  <div className="text-base font-bold text-amber-300 font-mono tabular-nums leading-tight">{teamTotal}</div>
+                </div>
+                <div className="px-3 py-1.5 text-center">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">Match</div>
+                  <div className="text-base font-bold text-slate-100 font-mono tabular-nums leading-tight">{matchTotal}</div>
+                </div>
+              </div>
 
-          {/* Right Signature White + Magenta Broadcast Stage Block (Direct homage to MSA Scoreboard) */}
-          <div className="lg:col-span-4 flex flex-col border-t lg:border-t-0 lg:border-l border-[#F7A600]/45">
-            <div className="msa-white-ribbon p-5 flex-1 flex flex-col justify-between">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6C0E67]">
-                OFFICIAL BROADCAST DESK
-              </div>
-              <div className="my-3">
-                <div className="font-condensed text-4xl font-black text-[#143536] leading-[0.92] uppercase">
-                  MLBB
-                  <br />
-                  SEMARAK
-                  <br />
-                  ALIYAH
+              {featured ? (
+                <div className="flex items-center gap-2">
+                  <Link
+                    to={`/t/${featured.slug}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs msa-btn-gold"
+                  >
+                    Buka Bagan <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  {featured.registration_open && (
+                    <Link
+                      to={`/t/${featured.slug}/register`}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs msa-btn-ghost"
+                    >
+                      Daftar Tim
+                    </Link>
+                  )}
                 </div>
-              </div>
-              <div className="text-[11px] font-bold text-[#0F5A02] uppercase tracking-wider">
-                TERINTEGRASI STUDIO OBS LIVE
-              </div>
-            </div>
-
-            <div className="msa-stage-block p-5 grid grid-cols-2 gap-3 text-white">
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#FFD447]">
-                  TURNAMEN
-                </div>
-                <div className="font-condensed text-4xl font-black leading-none mt-1">
-                  {tournaments.length}
-                </div>
-              </div>
-              <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#FFD447]">
-                  TIM RESMI
-                </div>
-                <div className="font-condensed text-4xl font-black leading-none mt-1">
-                  {teamTotal}
-                </div>
-              </div>
+              ) : (
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs msa-btn-gold"
+                >
+                  Buat Turnamen <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
             </div>
           </div>
         </section>
 
         {/* Tournament Directory */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-            <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-6 bg-[#F7A600]" />
-              <h2 className="font-condensed text-2xl font-black uppercase tracking-wider text-white">
-                DAFTAR TURNAMEN RESMI ({tournaments.length})
-              </h2>
-            </div>
-            <span className="text-[11px] font-mono text-white/45 uppercase">PILIH EVENT</span>
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              Turnamen ({tournaments.length})
+            </h2>
+            <span className="text-[11px] font-mono text-slate-500">
+              Single / Double Elim • Grup + Playoff • OBS Sync
+            </span>
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="h-48 msa-panel animate-pulse" />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-36 msa-panel animate-pulse" />
               ))}
             </div>
           ) : tournaments.length === 0 ? (
-            <div className="msa-panel p-12 text-center space-y-3">
-              <Trophy className="w-10 h-10 text-[#F7A600]/60 mx-auto" />
-              <div className="font-condensed text-2xl font-black uppercase text-white">
-                BELUM ADA TURNAMEN DIPUBLIKASIKAN
+            <div className="msa-panel p-10 text-center space-y-3">
+              <Trophy className="w-8 h-8 text-amber-400/70 mx-auto" />
+              <div className="text-sm font-bold text-slate-100">
+                Belum ada turnamen yang dipublikasikan
               </div>
-              <p className="text-xs text-white/55">
-                Buka Panel Panitia untuk membuat turnamen, mengisi tim & roster, dan mengaktifkan bagan.
+              <p className="text-xs text-slate-400">
+                Buka Panel Panitia untuk membuat turnamen, mengisi tim &amp; roster, lalu generate bagan.
               </p>
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs uppercase msa-btn-gold msa-cut-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs msa-btn-gold"
               >
                 Masuk Panel Panitia <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
               {tournaments.map((t) => (
                 <Link
                   key={t.id}
                   to={`/t/${t.slug}`}
-                  className="group msa-panel hover:border-[#F7A600]/75 transition-all overflow-hidden flex flex-col msa-cut-sm"
+                  className="group msa-panel hover:border-amber-400/55 transition-colors overflow-hidden flex flex-col"
                 >
-                  <div className="h-1.5 w-full msa-wing-grad" />
-
-                  <div className="p-5 flex-1 space-y-4">
+                  <div className="p-3.5 flex-1 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 bg-[#6C0E67] text-[#FFD447]">
+                      <span className="text-[10px] font-mono font-semibold uppercase px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700/80 text-slate-300">
                         {FORMAT_LABELS[t.format] || t.format}
                       </span>
                       {t.live_count > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 bg-[#E5137E] text-white">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-                          {t.live_count} LIVE
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300">
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping" />
+                          {t.live_count} Live
                         </span>
                       ) : (
-                        <span className="text-[10px] font-mono uppercase text-white/50">{t.status}</span>
+                        <span className={`text-[10px] font-mono uppercase px-1.5 py-0.5 rounded border ${STATUS_STYLE[t.status] || STATUS_STYLE.draft}`}>
+                          {t.status}
+                        </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-14 h-14 bg-[#0B0714] border border-[#F7A600]/40 flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-center overflow-hidden shrink-0">
                         {t.logo_url ? (
-                          <img src={t.logo_url} alt={t.name} className="w-full h-full object-contain p-1.5" />
+                          <img src={t.logo_url} alt={t.name} className="w-full h-full object-contain p-1" />
                         ) : (
-                          <Trophy className="w-6 h-6 text-[#F7A600]" />
+                          <Trophy className="w-4 h-4 text-amber-400" />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-condensed text-3xl font-black uppercase text-white group-hover:text-[#FFD447] transition leading-none truncate">
+                        <h3 className="text-sm font-bold text-slate-100 group-hover:text-amber-300 transition leading-snug truncate">
                           {t.name}
                         </h3>
-                        <p className="text-xs text-white/55 truncate mt-1">
+                        <p className="text-[11px] text-slate-400 truncate">
                           {t.subtitle || t.game_name}
                         </p>
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-xs">
-                      <div className="flex items-center gap-1.5 text-white/75">
-                        <Users className="w-3.5 h-3.5 text-[#F7A600]" />
-                        <b className="text-white">{t.team_count}</b> Tim Resmi
-                      </div>
-                      <div className="flex items-center gap-1.5 text-white/75">
-                        <Swords className="w-3.5 h-3.5 text-[#E5137E]" />
-                        <b className="text-white">{t.match_count}</b> Match
-                      </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 font-mono">
+                      <span className="inline-flex items-center gap-1">
+                        <Users className="w-3.5 h-3.5 text-amber-400/80" />
+                        <b className="text-slate-200">{t.team_count}</b> tim
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Swords className="w-3.5 h-3.5 text-blue-400/80" />
+                        <b className="text-slate-200">{t.match_count}</b> match
+                      </span>
                     </div>
                   </div>
 
-                  <div className="px-5 py-2.5 bg-[#0B0714] border-t border-white/10 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-[#FFD447] group-hover:bg-[#6C0E67] group-hover:text-white transition">
-                    <span>Masuk Arena Turnamen</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <div className="px-3.5 py-2 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-semibold text-slate-300 group-hover:text-amber-300 transition">
+                    <span>Lihat Detail</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </Link>
               ))}

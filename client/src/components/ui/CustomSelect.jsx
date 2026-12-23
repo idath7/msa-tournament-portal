@@ -155,7 +155,7 @@ export default function CustomSelect({
               left: coords.left,
               width: coords.width
             }}
-            className="z-[120] bg-[#140D24] border border-[#F7A600]/55 shadow-[0_18px_40px_rgba(0,0,0,0.75)] msa-pop-in overflow-hidden"
+            className="z-[120] bg-[#0f1520] border border-slate-700 rounded-lg shadow-[0_18px_40px_rgba(0,0,0,0.65)] msa-pop-in overflow-hidden"
           >
             {showSearch && (
               <div className="p-2 border-b border-white/10 bg-[#0B0714] relative">
@@ -190,12 +190,12 @@ export default function CustomSelect({
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIdx(idx)}
                       onClick={() => handleSelect(opt)}
-                      className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 border-l-[3px] transition ${
+                      className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 border-l-2 transition ${
                         isSelected
-                          ? 'bg-[#6C0E67]/70 border-l-[#F7A600] text-[#FFD447] font-bold'
+                          ? 'bg-amber-500/15 border-l-amber-400 text-amber-300 font-semibold'
                           : isActive
-                          ? 'bg-white/[0.08] border-l-[#E5137E] text-white'
-                          : 'border-l-transparent text-white/80 hover:bg-white/[0.06] hover:text-white'
+                          ? 'bg-slate-800/70 border-l-slate-500 text-white'
+                          : 'border-l-transparent text-slate-300 hover:bg-slate-800/45 hover:text-white'
                       }`}
                     >
                       <div className="min-w-0">

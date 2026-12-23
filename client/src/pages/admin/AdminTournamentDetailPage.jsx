@@ -133,13 +133,13 @@ function RosterEditorModal({ team, onClose, onSaved }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="msa-stripe-bar" />
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#6C0E67] border-b-2 border-[#F7A600]">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-slate-900 border-b border-slate-800">
           <div>
-            <h2 className="font-condensed text-3xl font-black uppercase text-white leading-none">
-              ROSTER RESMI 5v5 — {team.name}
+            <h2 className="text-base font-bold text-slate-100 leading-tight">
+              Roster 5v5 — {team.name}
             </h2>
-            <p className="text-xs text-white/80 mt-0.5">
-              Slot 1–5 otomatis tampil di Portal Publik & Overlay 5v5 Roster VS OBS.
+            <p className="text-[11px] text-slate-400 mt-0.5">
+              Slot 1–5 otomatis tampil di Portal &amp; Overlay Roster 5v5 OBS.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -174,7 +174,7 @@ function RosterEditorModal({ team, onClose, onSaved }) {
 
         <div className="p-5 space-y-4">
           {error && (
-            <div className="border border-[#E5137E] bg-[#E5137E]/15 px-3 py-2 text-xs text-pink-200">
+            <div className="border border-rose-500/50 bg-rose-500/12 px-3 py-2 text-xs text-rose-200">
               {error}
             </div>
           )}
@@ -185,21 +185,21 @@ function RosterEditorModal({ team, onClose, onSaved }) {
                 key={idx}
                 className={`border p-3 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center ${
                   idx < 5
-                    ? 'border-[#F7A600]/35 bg-[#0B0714]/85'
-                    : 'border-white/10 bg-[#0B0714]/45'
+                    ? 'border-amber-400/25 bg-slate-950/75/85'
+                    : 'border-slate-800 bg-slate-950/75/45'
                 }`}
               >
                 <div className="md:col-span-1 flex items-center">
-                  <div className="w-11 h-14 msa-player-gold-bg border border-[#F7A600]/60 overflow-hidden shrink-0 flex items-end justify-center">
+                  <div className="w-11 h-14 msa-player-gold-bg border border-amber-400/45 overflow-hidden shrink-0 flex items-end justify-center">
                     {s.photo_url ? (
                       <img src={s.photo_url} alt="" className="w-full h-full object-cover object-top" />
                     ) : (
-                      <Users className="w-4 h-4 text-[#120B20]/45 mb-2" />
+                      <Users className="w-4 h-4 text-slate-950/45 mb-2" />
                     )}
                   </div>
                 </div>
                 <div className="md:col-span-2">
-                  <div className="text-[10px] font-bold uppercase text-[#FFD447] mb-0.5">
+                  <div className="text-[10px] font-bold uppercase text-amber-300 mb-0.5">
                     {idx < 5 ? `Inti #${idx + 1}` : `Cadangan #${idx - 4}`} (IGN)
                   </div>
                   <input
@@ -267,7 +267,7 @@ function RosterEditorModal({ team, onClose, onSaved }) {
                     <button
                       type="button"
                       onClick={() => updateSlot(idx, 'photo_url', '')}
-                      className="px-2 py-1.5 text-[11px] text-white/55 hover:text-[#F472B6]"
+                      className="px-2 py-1.5 text-[11px] text-white/55 hover:text-rose-400"
                     >
                       Hapus
                     </button>
@@ -276,7 +276,7 @@ function RosterEditorModal({ team, onClose, onSaved }) {
                     <button
                       type="button"
                       onClick={() => setSlots((prev) => prev.filter((_, i) => i !== idx))}
-                      className="p-1.5 text-[#F472B6] hover:bg-[#E5137E]/20"
+                      className="p-1.5 text-rose-400 hover:bg-rose-500/15"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -286,7 +286,7 @@ function RosterEditorModal({ team, onClose, onSaved }) {
             ))}
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-white/10">
+          <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
             <button type="button" onClick={onClose} className="px-4 py-2 text-xs uppercase msa-btn-ghost">
               Batal
             </button>
@@ -296,7 +296,7 @@ function RosterEditorModal({ team, onClose, onSaved }) {
               onClick={handleSave}
               className="px-5 py-2 text-xs uppercase msa-btn-gold msa-cut-sm"
             >
-              {saving ? 'Menyimpan...' : 'Simpan Roster Resmi'}
+              {saving ? 'Menyimpan...' : 'Simpan Roster'}
             </button>
           </div>
         </div>
@@ -619,7 +619,7 @@ export default function AdminTournamentDetailPage() {
   const playableMatches = matches.filter((m) => !m.is_bye);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-5">
+    <div className="max-w-[1520px] mx-auto space-y-4">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -630,9 +630,9 @@ export default function AdminTournamentDetailPage() {
             <h1 className="font-condensed text-4xl font-black uppercase text-white leading-none">
               {tournament.name}
             </h1>
-            <div className="text-xs text-white/55 mt-1 font-mono">
-              {verifiedTeamsCount} TIM RESMI // {playableMatches.length} MATCH //{' '}
-              <span className="text-[#FFD447] uppercase font-bold">{tournament.format}</span>
+            <div className="text-xs text-slate-400 mt-1 font-mono">
+              {verifiedTeamsCount} TIM • {playableMatches.length} MATCH •{' '}
+              <span className="text-amber-300 uppercase font-semibold">{tournament.format}</span>
             </div>
           </div>
         </div>
@@ -643,7 +643,7 @@ export default function AdminTournamentDetailPage() {
             onClick={() => copyText('pubUrl', publicUrl)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs uppercase msa-btn-ghost"
           >
-            {copiedKey === 'pubUrl' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[#F7A600]" />}
+            {copiedKey === 'pubUrl' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-amber-400" />}
             Salin Link Publik
           </button>
           <a
@@ -663,13 +663,13 @@ export default function AdminTournamentDetailPage() {
         </div>
       )}
       {error && (
-        <div className="border border-[#E5137E] bg-[#E5137E]/15 px-4 py-2.5 text-xs text-pink-200">
+        <div className="border border-rose-500/50 bg-rose-500/12 px-4 py-2.5 text-xs text-rose-200">
           {error}
         </div>
       )}
 
-      {/* Broadcast Navigation Tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b border-white/15 bg-[#120B21] px-2">
+      {/* Navigation Tabs */}
+      <div className="flex gap-0.5 overflow-x-auto border-b border-slate-800 bg-[#0b0f17] px-1 rounded-t-lg">
         {[
           { id: 'overview', label: 'Pengaturan & OBS Sync', icon: Settings },
           { id: 'teams', label: `Tim & Roster (${teams.length})`, icon: Users },
@@ -683,13 +683,13 @@ export default function AdminTournamentDetailPage() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 px-4 py-3 font-condensed text-lg font-black uppercase tracking-wider border-b-[3px] whitespace-nowrap transition ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border-b-2 whitespace-nowrap transition ${
                 tab === item.id
-                  ? 'border-[#F7A600] text-[#FFD447] bg-[#6C0E67]/35'
-                  : 'border-transparent text-white/55 hover:text-white'
+                  ? 'border-amber-400 text-amber-300 bg-amber-400/[0.06]'
+                  : 'border-transparent text-slate-400 hover:text-slate-100 hover:bg-slate-800/40'
               }`}
             >
-              <Icon className="w-4 h-4" /> {item.label}
+              <Icon className="w-3.5 h-3.5" /> {item.label}
             </button>
           );
         })}
@@ -699,7 +699,7 @@ export default function AdminTournamentDetailPage() {
       {tab === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <form onSubmit={handleSaveSettings} className="lg:col-span-2 msa-panel p-5 space-y-4 msa-cut-sm">
-            <h2 className="font-condensed text-2xl font-black uppercase text-[#FFD447] border-b border-white/10 pb-2">
+            <h2 className="font-condensed text-2xl font-black uppercase text-amber-300 border-b border-slate-800 pb-2">
               PENGATURAN TURNAMEN
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -769,7 +769,7 @@ export default function AdminTournamentDetailPage() {
               </div>
             </div>
 
-            <div className="space-y-2 text-xs pt-2 border-t border-white/10 text-white/80">
+            <div className="space-y-2 text-xs pt-2 border-t border-slate-800 text-white/80">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -809,11 +809,11 @@ export default function AdminTournamentDetailPage() {
                   <img
                     src={settingsForm.logo_url}
                     alt=""
-                    className="w-12 h-12 object-contain bg-[#0B0714] p-1 border border-[#F7A600]/50"
+                    className="w-12 h-12 object-contain bg-slate-950/75 p-1 border border-amber-400/40"
                   />
                 )}
                 <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase msa-btn-ghost cursor-pointer">
-                  <Upload className="w-3.5 h-3.5 text-[#F7A600]" /> Upload Logo
+                  <Upload className="w-3.5 h-3.5 text-amber-400" /> Upload Logo
                   <input
                     type="file"
                     accept="image/*"
@@ -852,8 +852,8 @@ export default function AdminTournamentDetailPage() {
 
           {/* OBS Sync Credentials Card */}
           <div className="msa-panel-gold overflow-hidden h-fit msa-cut-sm">
-            <div className="px-5 py-3 bg-[#6C0E67] border-b-2 border-[#F7A600] flex items-center gap-2 font-condensed text-2xl font-black uppercase text-white">
-              <Tv className="w-5 h-5 text-[#FFD447]" /> KONEKSI APP 2 (OBS LIVE)
+            <div className="px-5 py-3 bg-slate-900 border-b border-slate-800 flex items-center gap-2 font-condensed text-2xl font-black uppercase text-white">
+              <Tv className="w-5 h-5 text-amber-300" /> KONEKSI APP 2 (OBS LIVE)
             </div>
             <div className="p-5 space-y-4">
               <p className="text-xs text-white/70 leading-relaxed">
@@ -864,7 +864,7 @@ export default function AdminTournamentDetailPage() {
                 <div>
                   <div className="text-[10px] font-bold uppercase text-white/50 mb-1">Portal Base URL</div>
                   <div className="flex gap-1.5">
-                    <input readOnly value={origin} className="flex-1 px-2.5 py-1.5 font-mono text-[#FFD447] text-[11px] msa-input" />
+                    <input readOnly value={origin} className="flex-1 px-2.5 py-1.5 font-mono text-amber-300 text-[11px] msa-input" />
                     <button type="button" onClick={() => copyText('origin', origin)} className="px-2.5 msa-btn-ghost">
                       {copiedKey === 'origin' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     </button>
@@ -920,7 +920,7 @@ export default function AdminTournamentDetailPage() {
         <div className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <form onSubmit={handleAddTeam} className="msa-panel p-4 space-y-3 msa-cut-sm">
-              <h3 className="font-condensed text-xl font-black uppercase text-[#FFD447]">
+              <h3 className="font-condensed text-xl font-black uppercase text-amber-300">
                 TAMBAH TIM BARU (DUKUNG MULTI-TIM SEKOLAH)
               </h3>
               <div className="grid grid-cols-3 gap-2">
@@ -958,7 +958,7 @@ export default function AdminTournamentDetailPage() {
               </div>
               <div className="flex items-center justify-between gap-2">
                 <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase msa-btn-ghost cursor-pointer">
-                  <Upload className="w-3.5 h-3.5 text-[#F7A600]" />
+                  <Upload className="w-3.5 h-3.5 text-amber-400" />
                   {newTeam.logo_url ? 'Logo Siap ✓' : 'Upload Logo'}
                   <input
                     type="file"
@@ -1005,7 +1005,7 @@ export default function AdminTournamentDetailPage() {
           </div>
 
           <div className="msa-panel overflow-hidden msa-cut-sm">
-            <div className="px-4 py-2.5 bg-[#6C0E67] border-b-2 border-[#F7A600] flex flex-wrap items-center justify-between gap-2">
+            <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div className="font-condensed text-2xl font-black uppercase text-white">
                 DAFTAR TIM ({teams.length})
               </div>
@@ -1019,13 +1019,13 @@ export default function AdminTournamentDetailPage() {
                   flash('Urutan seed berhasil diacak.');
                   loadSnapshot();
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase bg-black/30 hover:bg-black/55 text-[#FFD447] font-bold"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs uppercase bg-black/30 hover:bg-black/55 text-amber-300 font-bold"
               >
                 <Shuffle className="w-3.5 h-3.5" /> Acak Seeding
               </button>
             </div>
 
-            <div className="divide-y divide-white/10">
+            <div className="divide-y divide-slate-800/70">
               {teams.length === 0 ? (
                 <div className="p-8 text-center text-xs text-white/45">
                   Belum ada tim terdaftar. Tambahkan manual atau paste daftar sekolah di atas.
@@ -1039,10 +1039,10 @@ export default function AdminTournamentDetailPage() {
                       className="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-white/[0.03]"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-7 text-center text-xs font-mono text-[#FFD447]">
+                        <span className="w-7 text-center text-xs font-mono text-amber-300">
                           #{t.seed_order}
                         </span>
-                        <label className="w-10 h-10 bg-[#0B0714] border border-white/15 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
+                        <label className="w-10 h-10 bg-slate-950/75 border border-slate-800 flex items-center justify-center overflow-hidden cursor-pointer shrink-0">
                           {t.logo_url ? (
                             <img src={t.logo_url} alt="" className="w-full h-full object-contain p-1" />
                           ) : (
@@ -1076,7 +1076,7 @@ export default function AdminTournamentDetailPage() {
                               {t.name}
                             </span>
                             {t.squad_label && (
-                              <span className="text-[10px] px-1.5 py-0.5 bg-[#6C0E67] text-[#FFD447] font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 bg-slate-800 border border-slate-700 text-amber-300 font-bold">
                                 TIM {t.squad_label}
                               </span>
                             )}
@@ -1085,8 +1085,8 @@ export default function AdminTournamentDetailPage() {
                                 t.status === 'verified'
                                   ? 'bg-emerald-500/20 text-emerald-300'
                                   : t.status === 'pending'
-                                  ? 'bg-[#F7A600]/20 text-[#FFD447]'
-                                  : 'bg-[#E5137E]/20 text-pink-200'
+                                  ? 'bg-amber-500/15 text-amber-300'
+                                  : 'bg-rose-500/15 text-rose-200'
                               }`}
                             >
                               {t.status}
@@ -1094,7 +1094,7 @@ export default function AdminTournamentDetailPage() {
                           </div>
                           <div className="text-[11px] text-white/55 mt-0.5">
                             Sekolah: <b className="text-white/80">{t.institution || t.name}</b> • Roster:{' '}
-                            <span className={starterCount >= 5 ? 'text-emerald-400 font-bold' : 'text-[#FFD447]'}>
+                            <span className={starterCount >= 5 ? 'text-emerald-400 font-bold' : 'text-amber-300'}>
                               {starterCount}/5 Inti
                             </span>
                             {t.captain_contact && <span> • WA: {t.captain_contact}</span>}
@@ -1146,7 +1146,7 @@ export default function AdminTournamentDetailPage() {
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs uppercase msa-btn-ghost"
                           title="Tambah tim B / C untuk sekolah yang sama"
                         >
-                          <CopyPlus className="w-3.5 h-3.5 text-[#F472B6]" /> + Tim B/C
+                          <CopyPlus className="w-3.5 h-3.5 text-rose-400" /> + Tim B/C
                         </button>
                         <button
                           type="button"
@@ -1168,7 +1168,7 @@ export default function AdminTournamentDetailPage() {
                             await apiFetch(`/api/admin/teams/${t.id}`, { method: 'DELETE' });
                             loadSnapshot();
                           }}
-                          className="p-1.5 text-[#F472B6] hover:bg-[#E5137E]/20"
+                          className="p-1.5 text-rose-400 hover:bg-rose-500/15"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1187,8 +1187,8 @@ export default function AdminTournamentDetailPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="msa-panel p-5 space-y-4 msa-cut-sm">
-              <h3 className="font-condensed text-2xl font-black uppercase text-[#FFD447]">
-                GENERATOR BAGAN OTOMATIS ({verifiedTeamsCount} TIM RESMI)
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-100">
+                Generator Bagan ({verifiedTeamsCount} Tim)
               </h3>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
@@ -1316,7 +1316,7 @@ export default function AdminTournamentDetailPage() {
                       flash('Bagan di-reset.');
                       loadSnapshot();
                     }}
-                    className="px-3.5 py-2.5 text-xs font-extrabold uppercase bg-[#E5137E]/20 text-pink-200 border border-[#E5137E]/40"
+                    className="px-3.5 py-2.5 text-xs font-extrabold uppercase bg-rose-500/15 text-rose-200 border border-rose-500/35"
                   >
                     Reset Bagan
                   </button>
@@ -1450,20 +1450,20 @@ export default function AdminTournamentDetailPage() {
                     key={m.id}
                     className={`msa-panel overflow-hidden msa-cut-sm ${
                       m.status === 'live'
-                        ? 'border-[#E5137E]'
+                        ? 'border-rose-500/50'
                         : isDone
                         ? 'border-emerald-500/35'
                         : ''
                     }`}
                   >
-                    <div className="px-4 py-2 bg-[#0B0714] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="px-4 py-2 bg-slate-950/75 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2 font-bold">
-                        <span className="px-2 py-0.5 bg-[#6C0E67] font-mono text-[#FFD447]">
+                        <span className="px-2 py-0.5 bg-slate-800 border border-slate-700 font-mono text-amber-300">
                           {m.match_code}
                         </span>
                         <span className="text-white uppercase">{m.round_label}</span>
                         <span className="text-white/35">//</span>
-                        <span className="uppercase text-[#F472B6]">{m.status}</span>
+                        <span className="uppercase text-rose-400">{m.status}</span>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1539,7 +1539,7 @@ export default function AdminTournamentDetailPage() {
                             }
                             className="w-14 py-1.5 text-center font-condensed text-2xl font-black msa-input"
                           />
-                          <span className="text-[#F7A600] font-black">:</span>
+                          <span className="text-amber-400 font-black">:</span>
                           <input
                             type="number"
                             min={0}
@@ -1613,7 +1613,7 @@ export default function AdminTournamentDetailPage() {
                             <button
                               type="button"
                               onClick={() => handleUndoMatch(m.id)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-ghost text-[#FFD447]"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs uppercase msa-btn-ghost text-amber-300"
                             >
                               <RotateCcw className="w-3.5 h-3.5" /> Undo Hasil
                             </button>
@@ -1622,7 +1622,7 @@ export default function AdminTournamentDetailPage() {
                       </div>
 
                       {ready && (
-                        <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10 text-xs">
+                        <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800 text-xs">
                           <input
                             value={d.mvpName}
                             onChange={(e) =>
@@ -1655,14 +1655,14 @@ export default function AdminTournamentDetailPage() {
 
       {/* TAB 5: AUDIT LOGS */}
       {tab === 'audit' && (
-        <div className="msa-panel divide-y divide-white/10 msa-cut-sm">
+        <div className="msa-panel divide-y divide-slate-800/70 msa-cut-sm">
           {(auditLogs || []).length === 0 ? (
             <div className="p-8 text-center text-xs text-white/45">Belum ada catatan audit.</div>
           ) : (
             auditLogs.map((log) => (
               <div key={log.id} className="p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="px-2 py-0.5 bg-[#6C0E67] text-[#FFD447] font-mono font-bold mr-2">
+                  <span className="px-2 py-0.5 bg-slate-800 border border-slate-700 text-amber-300 font-mono font-bold mr-2">
                     {log.action}
                   </span>
                   <span className="text-white font-semibold">{log.actor}</span>
@@ -1684,7 +1684,7 @@ export default function AdminTournamentDetailPage() {
           team={editingRosterTeam}
           onClose={() => setEditingRosterTeam(null)}
           onSaved={() => {
-            flash(`Roster resmi ${editingRosterTeam.name} disimpan.`);
+            flash(`Roster ${editingRosterTeam.name} disimpan.`);
             loadSnapshot();
           }}
         />

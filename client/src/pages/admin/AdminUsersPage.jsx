@@ -50,7 +50,7 @@ export default function AdminUsersPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="border-b border-white/10 pb-4">
+      <div className="border-b border-slate-800 pb-4">
         <h1 className="font-condensed text-4xl font-black uppercase text-white leading-none">
           KELOLA AKUN PANITIA
         </h1>
@@ -60,7 +60,7 @@ export default function AdminUsersPage() {
       </div>
 
       {error && (
-        <div className="border border-[#E5137E] bg-[#E5137E]/15 px-4 py-3 text-xs text-pink-200">
+        <div className="border border-rose-500/50 bg-rose-500/12 px-4 py-3 text-xs text-rose-200">
           {error}
         </div>
       )}
@@ -120,19 +120,19 @@ export default function AdminUsersPage() {
         </button>
       </form>
 
-      <div className="msa-panel divide-y divide-white/10 msa-cut-sm">
+      <div className="msa-panel divide-y divide-slate-800/70 msa-cut-sm">
         {users.map((u) => (
           <div key={u.id} className="p-4 flex items-center justify-between gap-3">
             <div>
               <div className="font-bold text-white text-sm">{u.name}</div>
               <div className="text-xs text-white/55">
-                {u.email} • <span className="uppercase text-[#FFD447] font-bold">{u.role}</span>
+                {u.email} • <span className="uppercase text-amber-300 font-bold">{u.role}</span>
               </div>
             </div>
             <button
               type="button"
               onClick={() => handleDelete(u)}
-              className="p-2 text-[#F472B6] hover:bg-[#E5137E]/20"
+              className="p-2 text-rose-400 hover:bg-rose-500/15"
             >
               <Trash2 className="w-4 h-4" />
             </button>

@@ -31,31 +31,31 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col">
       <div className="msa-stripe-bar" />
       <div className="flex-1 flex items-center justify-center p-4">
-        <div className="w-full max-w-md msa-panel-gold overflow-hidden msa-cut">
-          <div className="msa-white-ribbon px-6 py-4 flex items-center justify-between">
+        <div className="w-full max-w-sm msa-panel overflow-hidden border-slate-700/80">
+          <div className="px-5 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
             <div>
-              <div className="font-condensed text-3xl font-black text-[#143536] leading-none uppercase">
-                PANEL PANITIA MSA
+              <div className="text-base font-bold text-slate-100 leading-tight">
+                Panel Panitia MSA
               </div>
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#6C0E67] mt-0.5">
-                OFFICIAL TOURNAMENT CONTROL DESK
+              <div className="text-[10.5px] font-mono text-slate-400 mt-0.5">
+                Tournament Control Desk
               </div>
             </div>
-            <div className="w-10 h-10 bg-[#6C0E67] flex items-center justify-center">
-              <Trophy className="w-5 h-5 text-[#FFD447]" />
+            <div className="w-8 h-8 rounded-md bg-amber-500 text-slate-950 flex items-center justify-center">
+              <Trophy className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="p-6 space-y-5">
+          <div className="p-5 space-y-4">
             {error && (
-              <div className="border border-[#E5137E] bg-[#E5137E]/15 px-3.5 py-2.5 text-xs text-pink-200">
+              <div className="rounded-md border border-rose-500/40 bg-rose-500/12 px-3 py-2 text-xs text-rose-200">
                 {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#FFD447] mb-1">
+                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
                   Email Panitia
                 </label>
                 <input
@@ -63,11 +63,11 @@ export default function LoginPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm msa-input"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#FFD447] mb-1">
+                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
                   Password
                 </label>
                 <input
@@ -76,16 +76,16 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 text-sm msa-input"
+                  className="w-full px-3 py-2 text-sm msa-input"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 text-xs uppercase msa-btn-gold msa-cut-sm flex items-center justify-center gap-2"
+                className="w-full py-2.5 text-xs msa-btn-gold flex items-center justify-center gap-2"
               >
-                <Lock className="w-4 h-4" />
+                <Lock className="w-3.5 h-3.5" />
                 {loading ? 'Memverifikasi...' : 'Masuk Control Desk'}
               </button>
             </form>
@@ -93,7 +93,7 @@ export default function LoginPage() {
             <div className="text-center pt-1">
               <Link
                 to="/"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-white/55 hover:text-[#FFD447]"
+                className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-amber-300"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Kembali ke Halaman Publik
               </Link>

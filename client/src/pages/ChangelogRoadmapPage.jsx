@@ -15,18 +15,17 @@ export default function ChangelogRoadmapPage({ embedded = false }) {
   const content = (
     <div className="space-y-6">
       <div className="msa-panel-gold overflow-hidden msa-cut">
-        <div className="px-6 py-4 bg-[#6C0E67] border-b-2 border-[#F7A600] flex flex-wrap items-center justify-between gap-4">
+        <div className="px-5 py-4 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-black text-[#FFD447] uppercase tracking-widest">
-              <GitBranch className="w-3.5 h-3.5" /> VERSI & INFORMASI SISTEM
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold text-amber-300 uppercase tracking-wider">
+              <GitBranch className="w-3.5 h-3.5" /> Versi &amp; Informasi Sistem
             </div>
-            <h1 className="font-condensed text-4xl font-black uppercase text-white mt-0.5 leading-none">
-              {meta?.appName || 'MSA TOURNAMENT PORTAL'}{' '}
-              <span className="text-[#FFD447]">v{meta?.version || '1.0.1'}</span>
+            <h1 className="text-xl sm:text-2xl font-bold text-white mt-0.5 leading-tight">
+              {meta?.appName || 'MSA Tournament Portal'}{' '}
+              <span className="text-amber-300 font-mono text-lg">v{meta?.version || '1.1.0'}</span>
             </h1>
-            <p className="text-xs text-white/75 mt-1">
-              Codename: <b className="text-white">{meta?.codename || 'Semarak Core'}</b> • Rilis:{' '}
-              {meta?.releaseDate || '-'}
+            <p className="text-xs text-slate-400 mt-0.5">
+              Codename: <b className="text-slate-200">{meta?.codename || 'Obsidian UI'}</b> • Rilis: {meta?.releaseDate || '-'}
             </p>
           </div>
 
@@ -97,7 +96,7 @@ export default function ChangelogRoadmapPage({ embedded = false }) {
             <div key={rel.version} className="msa-panel overflow-hidden msa-cut-sm">
               <div className="px-5 py-3 bg-[#0B0714] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-0.5 bg-[#6C0E67] text-[#FFD447] font-mono font-bold text-xs">
+                  <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-amber-300 font-mono font-bold text-xs">
                     v{rel.version}
                   </span>
                   <h3 className="font-bold text-white text-sm">{rel.title}</h3>

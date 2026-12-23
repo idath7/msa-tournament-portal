@@ -3,135 +3,123 @@
 @tailwind utilities;
 
 :root {
-  --msa-bg: #0b0714;
-  --msa-surface: #140d24;
-  --msa-elevated: #1d1333;
-  --msa-plum: #6c0e67;
-  --msa-indigo: #382985;
-  --msa-magenta: #e5137e;
-  --msa-coral: #f3767b;
-  --msa-gold: #f7a600;
-  --msa-gold-bright: #ffd447;
-  --msa-forest: #0f5a02;
-  --msa-blue: #1d63ff;
-  --msa-border: rgba(247, 166, 0, 0.2);
-  --msa-border-soft: rgba(255, 255, 255, 0.09);
+  --msa-bg: #080b11;
+  --msa-sunken: #0a0f17;
+  --msa-surface: #0f1520;
+  --msa-elevated: #151d2b;
+  --msa-border: rgba(148, 163, 184, 0.14);
+  --msa-border-strong: rgba(148, 163, 184, 0.26);
+  --msa-accent: #f59e0b;
+  --msa-accent-bright: #fbbf24;
+  --msa-blue: #3b82f6;
+  --msa-rose: #f43f5e;
+  --msa-emerald: #10b981;
 }
 
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--msa-bg);
+    color: #e2e8f0;
     min-height: 100vh;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Signature MSA Arena Backdrop: dramatic angled stadium beams + subtle tactical grid */
+/* Crisp dark obsidian backdrop with restrained ambient lighting */
 .msa-bg-arena {
   background-color: var(--msa-bg);
   background-image:
-    linear-gradient(125deg, rgba(108, 14, 103, 0.28) 0%, transparent 42%),
-    linear-gradient(235deg, rgba(56, 41, 133, 0.34) 0%, transparent 45%),
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(247, 166, 0, 0.08), transparent 65%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.018) 0px,
-      rgba(255, 255, 255, 0.018) 1px,
-      transparent 1px,
-      transparent 48px
-    );
+    radial-gradient(ellipse 68% 42% at 15% 0%, rgba(59, 130, 246, 0.08), transparent 62%),
+    radial-gradient(ellipse 60% 38% at 88% 0%, rgba(245, 158, 11, 0.06), transparent 60%);
   background-attachment: fixed;
 }
 
 .font-condensed {
   font-family: 'Big Shoulders Display', 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.02em;
 }
 
-/* Top Broadcast Hazard/Championship Diagonal Gold Stripes (inspired by MSA Roster Graphic) */
+/* Subtle 2px top accent hairline (replaces heavy hazard stripes) */
 .msa-stripe-bar {
-  height: 7px;
-  background: repeating-linear-gradient(
-    -58deg,
-    #f7a600 0px,
-    #f7a600 18px,
-    #140d24 18px,
-    #140d24 30px
-  );
-  border-bottom: 1px solid rgba(247, 166, 0, 0.55);
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6 0%, #f59e0b 52%, #f43f5e 100%);
 }
 
-/* Split Blue vs Magenta bottom accent bar (signature MSA versus divider) */
+/* Thin Blue vs Rose matchup divider */
 .msa-vs-split-bar {
-  height: 4px;
-  background: linear-gradient(90deg, #1d63ff 0%, #1d63ff 49.5%, #f7a600 49.5%, #f7a600 50.5%, #e5137e 50.5%, #e5137e 100%);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.75) 0%, rgba(59, 130, 246, 0.15) 48%, rgba(245, 158, 11, 0.5) 50%, rgba(244, 63, 94, 0.15) 52%, rgba(244, 63, 94, 0.75) 100%);
 }
 
-/* Signature Wing Gradient (Coral -> Deep Indigo) from MSA Scoreboard */
+/* Clean card top accent */
 .msa-wing-grad {
-  background: linear-gradient(180deg, #f3767b 0%, #9b2c7c 42%, #382985 100%);
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.85) 0%, rgba(245, 158, 11, 0.85) 100%);
 }
 
-/* Signature Warm Gold Roster Card Backdrop from MSA 5v5 Poster */
+/* Refined dark portrait card backdrop (subtle studio rim light instead of harsh yellow) */
 .msa-player-gold-bg {
-  background: linear-gradient(180deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 25%, rgba(245, 158, 11, 0.22), transparent 68%),
+    linear-gradient(180deg, #1b2435 0%, #101622 65%, #0b0f17 100%);
 }
 
-/* Chamfered Esports Panels (angular cut corners instead of generic rounded-2xl) */
+/* Clean modern radii (no clipped borders/shadows) */
 .msa-cut {
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  border-radius: 12px;
 }
 
 .msa-cut-sm {
-  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  border-radius: 8px;
 }
 
-.msa-skew {
-  transform: skewX(-12deg);
-}
+.msa-skew,
 .msa-unskew {
-  transform: skewX(12deg);
+  transform: none;
 }
 
-/* Broadcast Panels */
+/* Modern crisp flat panels */
 .msa-panel {
-  background: linear-gradient(180deg, rgba(28, 19, 51, 0.94) 0%, rgba(16, 11, 29, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: rgba(15, 21, 32, 0.92);
+  border: 1px solid var(--msa-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
 
 .msa-panel-gold {
-  background: linear-gradient(180deg, rgba(34, 22, 56, 0.96) 0%, rgba(15, 10, 27, 0.98) 100%);
-  border: 1px solid rgba(247, 166, 0, 0.42);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 166, 0, 0.22);
+  background: linear-gradient(180deg, rgba(21, 29, 43, 0.98) 0%, rgba(13, 18, 28, 0.98) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 
-/* Broadcast Crisp White Ribbon Strip (exact homage to MSA top scoreboard bar) */
+/* Elevated dark header strip (replaces blinding white banner) */
 .msa-white-ribbon {
-  background: #ffffff;
-  color: #143536;
-  border-bottom: 3px solid #f7a600;
+  background: linear-gradient(180deg, #141c29 0%, #101622 100%);
+  color: #f8fafc;
+  border-bottom: 1px solid var(--msa-border);
 }
 
-/* Broadcast Stage Block (Deep Magenta #6C0E67 with Gold Stage Label) */
+/* Dark slate stage/meta block */
 .msa-stage-block {
-  background: linear-gradient(180deg, #7d1177 0%, #580b54 100%);
-  border-left: 3px solid #f7a600;
+  background: #0b1019;
+  border-left: 2px solid rgba(245, 158, 11, 0.7);
 }
 
-/* Sharp Tactical Buttons */
+/* Sharp modern buttons */
 .msa-btn-gold {
-  background: linear-gradient(180deg, #ffc531 0%, #f59e0b 100%);
-  color: #120b20;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  border: 1px solid #fde047;
-  transition: transform 0.12s ease, filter 0.15s ease;
+  background: #f59e0b;
+  color: #090d14;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  border: 1px solid #fbbf24;
+  border-radius: 7px;
+  transition: background-color 0.14s ease, filter 0.14s ease, transform 0.12s ease;
 }
 .msa-btn-gold:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  background: #fbbf24;
+  transform: translateY(-0.5px);
 }
 .msa-btn-gold:disabled {
   opacity: 0.5;
@@ -139,56 +127,61 @@
 }
 
 .msa-btn-magenta {
-  background: linear-gradient(135deg, #e5137e 0%, #6c0e67 100%);
-  color: #ffffff;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  border: 1px solid rgba(243, 118, 123, 0.45);
-  transition: transform 0.12s ease, filter 0.15s ease;
+  background: rgba(244, 63, 94, 0.16);
+  color: #fecdd3;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  border: 1px solid rgba(244, 63, 94, 0.42);
+  border-radius: 7px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 .msa-btn-magenta:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-.msa-btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
-  color: #e9e4f5;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-weight: 700;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.msa-btn-ghost:hover {
-  background: rgba(247, 166, 0, 0.12);
-  border-color: rgba(247, 166, 0, 0.45);
+  background: rgba(244, 63, 94, 0.28);
+  border-color: rgba(244, 63, 94, 0.75);
   color: #fff;
 }
 
-/* Inputs consistent with MSA Control Desk */
+.msa-btn-ghost {
+  background: rgba(148, 163, 184, 0.08);
+  color: #cbd5e1;
+  border: 1px solid var(--msa-border);
+  border-radius: 7px;
+  font-weight: 600;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.msa-btn-ghost:hover {
+  background: rgba(148, 163, 184, 0.16);
+  border-color: var(--msa-border-strong);
+  color: #f8fafc;
+}
+
+/* Inputs */
 .msa-input {
-  background: #0c0817;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f8f6ff;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background: var(--msa-sunken);
+  border: 1px solid var(--msa-border-strong);
+  border-radius: 7px;
+  color: #f1f5f9;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.msa-input::placeholder {
+  color: rgba(148, 163, 184, 0.55);
 }
 .msa-input:focus {
   outline: none;
-  border-color: #f7a600;
-  box-shadow: 0 0 0 2px rgba(247, 166, 0, 0.18);
+  border-color: var(--msa-accent);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.16);
 }
 
-/* Bracket elbow connector helpers */
 .bracket-pair-wrap {
   position: relative;
 }
 
-/* Custom Sleek Scrollbar */
 @keyframes msaFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 @keyframes msaPopIn {
-  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  from { opacity: 0; transform: scale(0.97) translateY(-3px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 .msa-fade-in {
@@ -199,17 +192,18 @@
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d0818;
+  background: #080b11;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3d2864;
+  background: #232f45;
+  border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f7a600;
+  background: #f59e0b;
 }
 
 @media print {

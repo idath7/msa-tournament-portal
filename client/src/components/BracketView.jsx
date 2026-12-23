@@ -16,50 +16,50 @@ function TeamSlotRow({ team, placeholder, score, isWinner, isLoser, isHighlighte
       }}
       className={`flex items-stretch justify-between transition-colors ${
         isHighlighted
-          ? 'bg-[#F7A600]/25 ring-1 ring-inset ring-[#F7A600]'
+          ? 'bg-amber-400/20 ring-1 ring-inset ring-amber-400'
           : isWinner
-          ? 'bg-[#FFFFFF]/[0.07]'
-          : 'bg-[#120B21]'
-      } ${team ? 'cursor-pointer hover:bg-white/[0.09]' : ''}`}
+          ? 'bg-slate-800/55'
+          : 'bg-slate-900/60'
+      } ${team ? 'cursor-pointer hover:bg-slate-800/80' : ''}`}
     >
       {/* Side vertical accent bar */}
       <div
-        className="w-1 shrink-0"
+        className="w-[3px] shrink-0"
         style={{
           backgroundColor: isWinner
-            ? '#F7A600'
+            ? '#f59e0b'
             : sideAccent === 'blue'
-            ? '#1D63FF'
+            ? '#3b82f6'
             : sideAccent === 'magenta'
-            ? '#E5137E'
-            : team?.color || 'rgba(255,255,255,0.12)'
+            ? '#f43f5e'
+            : team?.color || 'rgba(148,163,184,0.22)'
         }}
       />
 
-      <div className="flex items-center gap-2 px-2.5 py-2 min-w-0 flex-1">
+      <div className="flex items-center gap-2 px-2 py-1.5 min-w-0 flex-1">
         {team?.logo_url ? (
           <img
             src={team.logo_url}
             alt={team.short_name}
-            className="w-5 h-5 object-contain bg-[#090611] p-0.5 shrink-0 border border-white/10"
+            className="w-4 h-4 rounded-sm object-contain bg-slate-950 p-0.5 shrink-0 border border-slate-800"
           />
         ) : (
           <div
-            className="w-5 h-5 flex items-center justify-center font-condensed text-[11px] font-black text-white shrink-0"
-            style={{ backgroundColor: team ? team.color || '#382985' : '#1E1435' }}
+            className="w-4 h-4 rounded-sm flex items-center justify-center font-mono text-[8.5px] font-bold text-white shrink-0"
+            style={{ backgroundColor: team ? team.color || '#334155' : '#1e293b' }}
           >
-            {team ? (team.short_name || '?').slice(0, 3) : isBye ? '—' : '?'}
+            {team ? (team.short_name || '?').slice(0, 2) : isBye ? '—' : '?'}
           </div>
         )}
         <span
-          className={`font-condensed text-[18px] leading-none uppercase truncate ${
+          className={`text-xs leading-tight truncate ${
             isWinner
-              ? 'font-black text-white'
+              ? 'font-bold text-white'
               : isLoser
-              ? 'font-bold text-white/40 line-through decoration-white/25'
+              ? 'font-medium text-slate-300'
               : team
-              ? 'font-extrabold text-[#F4F1FA]'
-              : 'italic text-white/35 text-[11px] font-sans normal-case'
+              ? 'font-semibold text-slate-100'
+              : 'italic text-slate-500 text-[11px]'
           }`}
           title={label}
         >
@@ -68,12 +68,10 @@ function TeamSlotRow({ team, placeholder, score, isWinner, isLoser, isHighlighte
       </div>
 
       <div
-        className={`w-8 flex items-center justify-center font-condensed text-xl font-black shrink-0 border-l border-white/10 ${
+        className={`w-7 flex items-center justify-center font-mono text-xs font-bold shrink-0 border-l border-slate-800/80 tabular-nums ${
           isWinner
-            ? 'bg-[#F7A600] text-[#120B20]'
-            : isLoser
-            ? 'bg-[#0B0714] text-white/35'
-            : 'bg-[#0B0714]/80 text-white/80'
+            ? 'bg-amber-500/20 text-amber-300'
+            : 'bg-slate-950/70 text-slate-300'
         }`}
       >
         {isBye ? '-' : score}
@@ -97,36 +95,36 @@ function BroadcastMatchCard({
   const isLive = match.status === 'live';
 
   const frameClass = isLive
-    ? 'border-[#E5137E] shadow-[0_0_24px_rgba(229,19,126,0.38)]'
+    ? 'border-rose-500/75 shadow-[0_0_18px_rgba(244,63,94,0.25)]'
     : accent === 'gold'
-    ? 'border-[#F7A600] shadow-[0_0_24px_rgba(247,166,0,0.22)]'
+    ? 'border-amber-400/65 shadow-[0_0_20px_rgba(245,158,11,0.16)]'
     : accent === 'bronze'
-    ? 'border-orange-400/70'
+    ? 'border-orange-400/50'
     : wingColor === 'blue'
-    ? 'border-[#1D63FF]/40 hover:border-[#60A5FA]'
+    ? 'border-slate-700/85 hover:border-blue-400/65'
     : wingColor === 'magenta'
-    ? 'border-[#E5137E]/40 hover:border-[#F472B6]'
-    : 'border-white/15 hover:border-[#F7A600]/80';
+    ? 'border-slate-700/85 hover:border-rose-400/65'
+    : 'border-slate-700/85 hover:border-amber-400/65';
 
   const headerBg = isLive
-    ? 'bg-[#E5137E] text-white'
+    ? 'bg-rose-500/20 text-rose-200 border-b border-rose-500/35'
     : accent === 'gold'
-    ? 'bg-[#6C0E67] text-[#FFD447]'
+    ? 'bg-amber-500/15 text-amber-300 border-b border-amber-400/30'
     : accent === 'bronze'
-    ? 'bg-[#431407] text-orange-200'
-    : 'bg-[#090612] text-white/60';
+    ? 'bg-orange-500/12 text-orange-300 border-b border-orange-400/25'
+    : 'bg-slate-950/90 text-slate-400 border-b border-slate-800/80';
 
   return (
     <div
       onClick={() => onSelectMatch?.(match)}
-      className={`w-[252px] border bg-[#140D24] overflow-hidden cursor-pointer transition-all msa-cut-sm ${frameClass}`}
+      className={`w-[228px] rounded-lg border bg-[#0f1520] overflow-hidden cursor-pointer transition-colors ${frameClass}`}
     >
-      <div className={`flex items-center justify-between px-2.5 py-1 text-[10px] font-bold ${headerBg}`}>
-        <div className="flex items-center gap-1.5 font-mono">
-          <span className={isLive || accent === 'gold' ? 'text-white' : 'text-[#F7A600]'}>
+      <div className={`flex items-center justify-between px-2 py-1 text-[9.5px] font-mono ${headerBg}`}>
+        <div className="flex items-center gap-1">
+          <span className={isLive || accent === 'gold' ? 'font-bold' : 'text-amber-300 font-semibold'}>
             {match.match_code}
           </span>
-          <span className="opacity-40">//</span>
+          <span className="opacity-40">•</span>
           <span>BO{match.best_of}</span>
         </div>
         {isLive ? (
@@ -187,16 +185,16 @@ function BracketColumn({
 }) {
   const lineColor =
     wingColor === 'blue'
-      ? 'border-[#1D63FF]/55'
+      ? 'border-blue-500/40'
       : wingColor === 'magenta'
-      ? 'border-[#E5137E]/55'
-      : 'border-[#F7A600]/45';
+      ? 'border-rose-500/40'
+      : 'border-amber-400/40';
   const lineBg =
     wingColor === 'blue'
-      ? 'bg-[#1D63FF]/55'
+      ? 'bg-blue-500/40'
       : wingColor === 'magenta'
-      ? 'bg-[#E5137E]/55'
-      : 'bg-[#F7A600]/45';
+      ? 'bg-rose-500/40'
+      : 'bg-amber-400/40';
 
   // Group into pairs when match count is even >= 2 for crisp tournament bracket forks
   const pairs = [];
@@ -209,12 +207,12 @@ function BracketColumn({
   return (
     <div className="flex flex-col shrink-0">
       <div
-        className={`mb-4 px-3 py-1.5 text-center border-b-2 font-condensed text-lg font-black uppercase tracking-wider ${
+        className={`mb-3 px-2.5 py-1 rounded-md text-center border text-[11px] font-mono font-bold uppercase tracking-wider ${
           wingColor === 'blue'
-            ? 'bg-[#1D63FF]/18 border-[#1D63FF] text-[#93C5FD]'
+            ? 'bg-blue-500/10 border-blue-500/25 text-blue-300'
             : wingColor === 'magenta'
-            ? 'bg-[#E5137E]/18 border-[#E5137E] text-[#F9A8D4]'
-            : 'bg-[#6C0E67]/60 border-[#F7A600] text-[#FFD447]'
+            ? 'bg-rose-500/10 border-rose-500/25 text-rose-300'
+            : 'bg-slate-800/80 border-slate-700 text-amber-300'
         }`}
       >
         {title}
@@ -357,31 +355,31 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
   const effectiveSplit = layoutMode === 'split' && canSplit;
 
   return (
-    <div className="space-y-4">
-      {/* Tactical Bracket Toolbar */}
-      <div className="no-print msa-panel px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-3">
+      {/* Compact Bracket Toolbar */}
+      <div className="no-print msa-panel px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {canSplit && (
-            <div className="inline-flex bg-[#0B0714] p-0.5 border border-white/10">
+            <div className="inline-flex rounded-md bg-slate-950 p-0.5 border border-slate-800">
               <button
                 type="button"
                 onClick={() => setLayoutMode('split')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold transition ${
                   layoutMode === 'split'
-                    ? 'bg-[#F7A600] text-[#120B20]'
-                    : 'text-white/60 hover:text-white'
+                    ? 'bg-slate-800 text-amber-300'
+                    : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <Columns2 className="w-3.5 h-3.5" />
-                Split Kanan–Kiri
+                Split
               </button>
               <button
                 type="button"
                 onClick={() => setLayoutMode('standard')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider transition ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-semibold transition ${
                   layoutMode === 'standard'
-                    ? 'bg-[#6C0E67] text-[#FFD447]'
-                    : 'text-white/60 hover:text-white'
+                    ? 'bg-slate-800 text-amber-300'
+                    : 'text-slate-400 hover:text-slate-100'
                 }`}
               >
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -391,7 +389,7 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
           )}
 
           {isDoubleElim && (
-            <div className="inline-flex bg-[#0B0714] p-0.5 border border-white/10">
+            <div className="inline-flex rounded-md bg-slate-950 p-0.5 border border-slate-800">
               {[
                 { id: 'all', label: 'Semua' },
                 { id: 'upper', label: 'Upper' },
@@ -401,10 +399,10 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
                   key={tab.id}
                   type="button"
                   onClick={() => setSectionFilter(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
+                  className={`px-2.5 py-1 rounded text-xs font-semibold transition ${
                     sectionFilter === tab.id
-                      ? 'bg-[#E5137E] text-white'
-                      : 'text-white/55 hover:text-white'
+                      ? 'bg-slate-800 text-rose-300'
+                      : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   {tab.label}
@@ -417,7 +415,7 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
             <button
               type="button"
               onClick={() => setHighlightedTeamId(null)}
-              className="text-xs px-3 py-1.5 bg-[#F7A600]/20 text-[#FFD447] border border-[#F7A600]/60 font-bold"
+              className="text-xs px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-400/40 font-semibold"
             >
               Reset Sorotan
             </button>
@@ -431,9 +429,9 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
             className="p-1.5 msa-btn-ghost"
             title="Perkecil"
           >
-            <ZoomOut className="w-4 h-4" />
+            <ZoomOut className="w-3.5 h-3.5" />
           </button>
-          <span className="text-xs font-mono font-bold text-[#FFD447] w-12 text-center">
+          <span className="text-[11px] font-mono font-bold text-slate-300 w-10 text-center tabular-nums">
             {Math.round(zoom * 100)}%
           </span>
           <button
@@ -442,7 +440,7 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
             className="p-1.5 msa-btn-ghost"
             title="Perbesar"
           >
-            <ZoomIn className="w-4 h-4" />
+            <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
@@ -450,15 +448,15 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
             className="p-1.5 msa-btn-ghost"
             title="Reset Zoom"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Arena Bracket Canvas */}
-      <div className="overflow-x-auto border border-[#F7A600]/25 bg-[#090612]/90 relative">
+      {/* Bracket Canvas */}
+      <div className="overflow-x-auto rounded-lg border border-slate-800 bg-[#0a0f17] relative">
         <div className="msa-vs-split-bar" />
-        <div className="p-6">
+        <div className="p-4 sm:p-5">
           <div
             style={{ transform: `scale(${zoom})`, transformOrigin: 'top left' }}
             className="inline-block min-w-full space-y-10"
@@ -481,7 +479,7 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
                       {leftRounds.map((col) => (
                         <BracketColumn
                           key={`L-${col.roundNum}`}
-                          title={`${col.label} // KIRI`}
+                          title={`${col.label} · Kiri`}
                           matches={col.items}
                           teamsById={teamsById}
                           highlightedTeamId={highlightedTeamId}
@@ -494,9 +492,9 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
                     </div>
 
                     {/* CHAMPIONSHIP CENTER STAGE */}
-                    <div className="flex flex-col justify-center items-center gap-5 px-5 py-5 border-2 border-[#F7A600]/65 bg-gradient-to-b from-[#6C0E67]/35 via-[#18102B] to-[#0E091A] shrink-0 relative msa-cut">
-                      <div className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#FFD447]">
-                        CHAMPIONSHIP STAGE
+                    <div className="flex flex-col justify-center items-center gap-4 px-4 py-4 rounded-xl border border-amber-400/35 bg-gradient-to-b from-amber-500/[0.06] via-slate-900/70 to-slate-950/90 shrink-0 relative">
+                      <div className="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-amber-300">
+                        Final Stage
                       </div>
 
                       {isDoubleElim && centerUpperMatches.length > 0 && (
@@ -573,7 +571,7 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
                       {rightRounds.map((col) => (
                         <BracketColumn
                           key={`R-${col.roundNum}`}
-                          title={`${col.label} // KANAN`}
+                          title={`${col.label} · Kanan`}
                           matches={col.items}
                           teamsById={teamsById}
                           highlightedTeamId={highlightedTeamId}
@@ -605,8 +603,8 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
                       <div className="flex flex-col justify-center gap-6 shrink-0 pl-2">
                         {grandFinal && (
                           <div className="space-y-2">
-                            <div className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#6C0E67] border-b-2 border-[#F7A600] font-condensed text-xl font-black uppercase tracking-wider text-[#FFD447]">
-                              <Trophy className="w-4 h-4" />
+                            <div className="flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/30 text-xs font-mono font-bold uppercase text-amber-300">
+                              <Trophy className="w-3.5 h-3.5" />
                               {grandFinal.round_label}
                             </div>
                             <BroadcastMatchCard
@@ -636,9 +634,9 @@ export default function BracketView({ tournament, teams, matches, onSelectMatch 
                         )}
                         {thirdPlace && (
                           <div className="space-y-2">
-                            <div className="flex items-center justify-center gap-1.5 px-3 py-1 bg-[#431407] border-b-2 border-orange-400 font-condensed text-lg font-black uppercase text-orange-200">
-                              <Medal className="w-4 h-4" />
-                              JUARA 3 & 4
+                            <div className="flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-md bg-orange-500/12 border border-orange-400/25 text-xs font-mono font-bold uppercase text-orange-300">
+                              <Medal className="w-3.5 h-3.5" />
+                              Juara 3 &amp; 4
                             </div>
                             <BroadcastMatchCard
                               match={thirdPlace}

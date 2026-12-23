@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek ini dicatat pada dokumen ini dan disinkronkan dengan `version.json`.
 
+## [1.1.0] - 2026-12-23 — *Obsidian Broadcast UI*
+### Diubah
+- **Desain Modern & Padat**: Mengganti tema ungu/kuning/putih mencolok & sudut `clip-path` dengan palet dark obsidian-slate modern (`#080B11` / `#0F1520`), header & tab ringkas, Podium 1-baris kompak, serta container full-width `max-w-[1680px]` (grid 3–4 kolom).
+- **Copywriting Profesional**: Menghapus seluruh label redundan `"Resmi"` / `"Official"` di beranda, bagan, podium, kartu roster, form pendaftaran, metadata HTML, dan panel panitia.
+- **Keterbacaan Bagan**: Tim yang kalah tidak lagi dicoret (`line-through`) atau diredupkan berlebihan; pemenang ditandai chip skor & aksen amber bersih.
+
 ## [1.0.3] - 2026-12-23 — *Custom Dialogs & Dropdowns*
 ### Diubah
 - **Bebas Popup Bawaan Browser**: Seluruh `window.confirm`, `window.alert`, dan `window.prompt` (termasuk pemilihan pemenang Walkover) diganti dengan modal custom `DialogProvider` bergaya MSA Broadcast.

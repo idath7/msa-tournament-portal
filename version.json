@@ -1,11 +1,21 @@
 {
   "appName": "MSA Tournament Portal",
-  "version": "1.0.3",
-  "codename": "Semarak Broadcast UI",
+  "version": "1.1.0",
+  "codename": "Obsidian Broadcast UI",
   "releaseDate": "2026-12-23",
   "minPostgresVersion": "10.0",
   "testedPostgresVersions": ["10", "12", "14", "15", "16", "17", "18", "19"],
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "title": "Modern Obsidian UI, Tata Letak Padat Full-Width & Pembersihan Copy",
+      "highlights": [
+        "Merombak seluruh antarmuka ke tema dark obsidian-slate modern (#080B11 / #0F1520, border hairline, radius bersih, aksen amber/blue/rose terkendali) — menghapus blok putih mencolok, garis miring hazard, latar kuning keras, dan sudut clip-path.",
+        "Memaksimalkan ruang layar penuh (max-w-[1680px]) dengan header sticky ringkas, KPI inline di beranda, grid kartu 3–4 kolom padat, Podium 1-baris kompak, serta kartu bagan lebih rapat sehingga lebih banyak ronde tampil sekaligus.",
+        "Menghapus seluruh label redundan \"Resmi\" / \"Official\" di seluruh halaman publik, form pendaftaran, roster, podium, dan panel panitia."
+      ]
+    },
     {
       "version": "1.0.3",
       "date": "2026-12-23",

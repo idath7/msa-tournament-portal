@@ -188,7 +188,7 @@ export default function AdminBackupsPage() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
         <div>
           <h1 className="font-condensed text-4xl font-black uppercase text-white leading-none">
             BACKUP & GOOGLE DRIVE
@@ -205,7 +205,7 @@ export default function AdminBackupsPage() {
             onClick={() => handleRunBackup(false)}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase msa-btn-ghost"
           >
-            <HardDrive className="w-4 h-4 text-[#F7A600]" /> Backup Lokal
+            <HardDrive className="w-4 h-4 text-amber-400" /> Backup Lokal
           </button>
           <button
             type="button"
@@ -224,7 +224,7 @@ export default function AdminBackupsPage() {
         </div>
       )}
       {error && (
-        <div className="border border-[#E5137E] bg-[#E5137E]/15 px-4 py-3 text-xs text-pink-200 flex items-center gap-2">
+        <div className="border border-rose-500/50 bg-rose-500/12 px-4 py-3 text-xs text-rose-200 flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
         </div>
       )}
@@ -233,7 +233,7 @@ export default function AdminBackupsPage() {
         <form onSubmit={handleSaveSettings} className="msa-panel p-5 space-y-5 msa-cut-sm">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h2 className="font-condensed text-2xl font-black uppercase text-[#FFD447]">
+              <h2 className="font-condensed text-2xl font-black uppercase text-amber-300">
                 JADWAL AUTO-BACKUP & RESTORE
               </h2>
               <label className="flex items-center gap-2 text-xs cursor-pointer text-white/80">
@@ -269,8 +269,8 @@ export default function AdminBackupsPage() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-white/10">
-                <div className="text-[11px] font-bold uppercase text-[#F472B6] mb-2">
+              <div className="pt-3 border-t border-slate-800">
+                <div className="text-[11px] font-bold uppercase text-rose-400 mb-2">
                   Restore Database & Media (.zip)
                 </div>
                 <label className="inline-flex items-center gap-2 px-4 py-2 text-xs uppercase msa-btn-magenta cursor-pointer">
@@ -316,10 +316,10 @@ export default function AdminBackupsPage() {
               </div>
 
               {settings.gdrive.mode === 'oauth2' && (
-                <div className="space-y-2.5 p-3 bg-[#0B0714] border border-white/10">
+                <div className="space-y-2.5 p-3 bg-slate-950/75 border border-slate-800">
                   <div className="text-[11px] text-white/60">
                     Authorized Redirect URI:
-                    <code className="block mt-1 p-1.5 bg-black/50 text-[#FFD447] break-all">
+                    <code className="block mt-1 p-1.5 bg-black/50 text-amber-300 break-all">
                       {oauthRedirectUri}
                     </code>
                   </div>
@@ -364,7 +364,7 @@ export default function AdminBackupsPage() {
               )}
 
               {settings.gdrive.mode === 'service_account' && (
-                <div className="space-y-2 p-3 bg-[#0B0714] border border-white/10">
+                <div className="space-y-2 p-3 bg-slate-950/75 border border-slate-800">
                   {settings.gdrive.serviceAccountEmail && (
                     <div className="text-[11px] text-emerald-400">
                       ✓ Aktif: <code>{settings.gdrive.serviceAccountEmail}</code>
@@ -410,12 +410,12 @@ export default function AdminBackupsPage() {
       )}
 
       <div className="msa-panel overflow-hidden msa-cut-sm">
-        <div className="px-4 py-2.5 bg-[#6C0E67] border-b-2 border-[#F7A600] font-condensed text-xl font-black uppercase text-white">
+        <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 font-condensed text-xl font-black uppercase text-white">
           RIWAYAT BACKUP ({logs.length})
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="text-[10px] uppercase tracking-wider text-white/55 bg-[#0B0714] border-b border-white/10">
+            <thead className="text-[10px] uppercase tracking-wider text-white/55 bg-slate-950/75 border-b border-slate-800">
               <tr>
                 <th className="py-2.5 px-3 text-left">File Backup</th>
                 <th className="py-2.5 px-3 text-left">Tujuan</th>
@@ -425,7 +425,7 @@ export default function AdminBackupsPage() {
                 <th className="py-2.5 px-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-slate-800/70">
               {logs.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-white/45">
@@ -441,7 +441,7 @@ export default function AdminBackupsPage() {
                         SHA256: {(b.sha256 || '').slice(0, 16)}... • {b.created_by}
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 uppercase font-bold text-[#FFD447]">{b.storage_type}</td>
+                    <td className="py-2.5 px-3 uppercase font-bold text-amber-300">{b.storage_type}</td>
                     <td className="py-2.5 px-3 text-white/75">{formatBytes(b.size_bytes)}</td>
                     <td className="py-2.5 px-3">
                       <span
@@ -449,14 +449,14 @@ export default function AdminBackupsPage() {
                           b.status === 'success'
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : b.status === 'partial'
-                            ? 'bg-[#F7A600]/20 text-[#FFD447]'
-                            : 'bg-[#E5137E]/20 text-pink-200'
+                            ? 'bg-amber-500/15 text-amber-300'
+                            : 'bg-rose-500/15 text-rose-200'
                         }`}
                       >
                         {b.status}
                       </span>
                       {b.error_message && (
-                        <div className="text-[10px] text-[#FFD447] mt-1 max-w-xs">{b.error_message}</div>
+                        <div className="text-[10px] text-amber-300 mt-1 max-w-xs">{b.error_message}</div>
                       )}
                     </td>
                     <td className="py-2.5 px-3 text-white/55">
@@ -468,7 +468,7 @@ export default function AdminBackupsPage() {
                           href={b.gdrive_web_link}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#6C0E67] text-[#FFD447] font-bold"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-800 border border-slate-700 text-amber-300 font-bold"
                         >
                           <ExternalLink className="w-3 h-3" /> Drive
                         </a>
@@ -485,7 +485,7 @@ export default function AdminBackupsPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteLocal(b.filename)}
-                              className="p-1.5 text-[#F472B6] hover:bg-[#E5137E]/20 align-middle"
+                              className="p-1.5 text-rose-400 hover:bg-rose-500/15 align-middle"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

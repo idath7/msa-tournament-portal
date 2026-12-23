@@ -127,12 +127,12 @@ export default function PublicRegisterPage() {
         </Link>
 
         <div className="msa-panel-gold overflow-hidden msa-cut">
-          <div className="px-6 py-4 bg-[#6C0E67] border-b-2 border-[#F7A600]">
-            <h1 className="font-condensed text-3xl font-black uppercase tracking-wide text-white">
-              FORM PENDAFTARAN TIM — {tournament.name}
+          <div className="px-5 py-3.5 bg-slate-900 border-b border-slate-800">
+            <h1 className="text-base font-bold text-slate-100">
+              Pendaftaran Tim — {tournament.name}
             </h1>
-            <p className="text-xs text-white/80 mt-0.5">
-              Sekolah yang mengirim lebih dari 1 tim cukup isi kolom <b>Label Tim</b> (<code>A</code>, <code>B</code>, dst.) agar otomatis dipisah di babak awal.
+            <p className="text-xs text-slate-400 mt-0.5">
+              Sekolah dengan lebih dari 1 skuad cukup isi kolom <b>Label Tim</b> (<code>A</code>, <code>B</code>, dst.) agar dipisah otomatis di babak awal.
             </p>
           </div>
 
@@ -230,8 +230,8 @@ export default function PublicRegisterPage() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                    <h2 className="font-condensed text-2xl font-black uppercase text-[#FFD447]">
-                      DAFTAR PEMAIN RESMI (5 INTI + OPSIONAL CADANGAN)
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                      Line-Up Pemain (5 Inti + Cadangan Opsional)
                     </h2>
                     {players.length < 8 && (
                       <button
@@ -327,7 +327,7 @@ export default function PublicRegisterPage() {
                   disabled={submitting}
                   className="w-full py-3.5 text-sm uppercase msa-btn-gold msa-cut-sm"
                 >
-                  {submitting ? 'Mengirim Pendaftaran...' : 'Kirim Pendaftaran Resmi'}
+                  {submitting ? 'Mengirim...' : 'Kirim Pendaftaran'}
                 </button>
               </form>
             )}

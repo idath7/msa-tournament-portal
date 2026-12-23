@@ -88,8 +88,8 @@ export function DialogProvider({ children }) {
 
   const headerBg =
     dialog?.tone === 'danger'
-      ? 'bg-gradient-to-r from-[#9F1239] to-[#6C0E67]'
-      : 'bg-[#6C0E67]';
+      ? 'bg-rose-950/80 border-b border-rose-500/35'
+      : 'bg-slate-900 border-b border-slate-800';
 
   return (
     <DialogContext.Provider value={{ confirm, alert, choose }}>
@@ -109,9 +109,9 @@ export function DialogProvider({ children }) {
               aria-modal="true"
             >
               <div className="msa-stripe-bar" />
-              <div className={`px-5 py-3 ${headerBg} border-b-2 border-[#F7A600] flex items-center justify-between gap-3`}>
+              <div className={`px-5 py-3 ${headerBg} border-b-2 border-amber-400 flex items-center justify-between gap-3`}>
                 <div className="flex items-center gap-2 min-w-0">
-                  <Icon className="w-5 h-5 text-[#FFD447] shrink-0" />
+                  <Icon className="w-5 h-5 text-amber-300 shrink-0" />
                   <h3 className="font-condensed text-2xl font-black uppercase tracking-wide text-white truncate">
                     {dialog.title}
                   </h3>
@@ -145,8 +145,8 @@ export function DialogProvider({ children }) {
                           opt.tone === 'blue'
                             ? 'bg-[#1D63FF]/15 hover:bg-[#1D63FF]/30 border-[#1D63FF]/60'
                             : opt.tone === 'magenta'
-                            ? 'bg-[#E5137E]/15 hover:bg-[#E5137E]/30 border-[#E5137E]/60'
-                            : 'bg-[#0B0714] hover:bg-[#6C0E67]/40 border-[#F7A600]/40'
+                            ? 'bg-rose-500/12 hover:bg-[#E5137E]/30 border-rose-500/50/60'
+                            : 'bg-slate-950/75 hover:bg-slate-800/80 border-amber-400/30'
                         }`}
                       >
                         <div className="min-w-0">
@@ -157,7 +157,7 @@ export function DialogProvider({ children }) {
                             <div className="text-[11px] text-white/60 mt-1">{opt.sublabel}</div>
                           )}
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-1 bg-[#F7A600] text-[#120B20] shrink-0">
+                        <span className="text-[10px] font-black uppercase tracking-wider px-2 py-1 bg-amber-400 text-slate-950 shrink-0">
                           PILIH
                         </span>
                       </button>
@@ -165,7 +165,7 @@ export function DialogProvider({ children }) {
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
                   {dialog.kind === 'confirm' && (
                     <>
                       <button
